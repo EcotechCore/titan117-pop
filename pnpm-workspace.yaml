@@ -1,3 +1,8 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+# Fixed versions of packages inside our dependencies, for known advisories
+# (CI fails on high ones, guardrails §11):
+overrides:
+  # GHSA-ghv9-86vm-4v8m (critical), inside ESLint and other tools.
+  cross-spawn: 7.1.2
