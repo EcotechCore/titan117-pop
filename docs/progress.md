@@ -5,6 +5,38 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 **Now:** **Phase 17 started (27 Nov 2026):** teams, roles, the audit log, the per-seat Team and Agency plans, shared agents and apps, built and tested end to end in memory (decisions §68); prices, white-label rules and a real team of three wait for the owner. phase 0 is done (14 Nov 2026): the empty portal is live behind staff sign-in. **Phase 16 (26 Nov 2026):** the marketplace's staff functions are in Convex; its screen comes with the portal's staff screens. **Next step:** phase 5 brings the first screens; before it, Clerk Pro with required two-factor and the removal of `PORTAL_TWO_FACTOR` (decisions §37).
 ## Log
 
+### 4 Dec 2026 · Paid evals (shared docs copy)
+
+Decisions §74.9 and the owner checklist. No portal code.
+
+### 4 Dec 2026 · Your rules (shared docs copy)
+
+Decisions §77, guardrails, security and the owner checklist. No portal code.
+
+### 3 Dec 2026 · Events and connectors (shared docs copy)
+
+Decisions §76, external-services rows, guardrails, security and the owner checklist. No portal code.
+
+### 3 Dec 2026 · Getting your own files (shared docs copy)
+
+Decisions §75, guardrails, security and the owner checklist. No portal code.
+
+### 3 Dec 2026 · Learned tasks (shared docs copy)
+
+Decisions §74, guardrails and the owner checklist. No portal code.
+
+### 3 Dec 2026 · Free actions, and AI takes over (shared docs copy)
+
+Decisions §73, guardrails and the owner checklist. No portal code.
+
+### 3 Dec 2026 · Cheaper steps, cost limits, keep computer awake (shared docs copy)
+
+Decisions §72, guardrails and the owner checklist. No portal code.
+
+### 3 Dec 2026 · Nobody spends more than they bought (shared docs copy)
+
+Decisions §71, pricing, guardrails and the owner checklist. No portal code.
+
 ### 2 Dec 2026 · Vulnerable dependencies (CI audit)
 
 New advisories failed `pnpm audit --audit-level high` (guardrails §11): overrides in `pnpm-workspace.yaml` to cross-spawn 7.1.2. Two moderate minimatch advisories remain, below CI's limit.
