@@ -5,6 +5,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 **Now:** **Phase 17 started (27 Nov 2026):** teams, roles, the audit log, the per-seat Team and Agency plans, shared agents and apps, built and tested end to end in memory (decisions §68); prices, white-label rules and a real team of three wait for the owner. phase 0 is done (14 Nov 2026): the empty portal is live behind staff sign-in. **Phase 16 (26 Nov 2026):** the marketplace's staff functions are in Convex; its screen comes with the portal's staff screens. **Next step:** phase 5 brings the first screens; before it, Clerk Pro with required two-factor and the removal of `PORTAL_TWO_FACTOR` (decisions §37).
 ## Log
 
+### 7 Dec 2026 · Dependency updates (Dependabot)
+
+Seven Dependabot updates in one pull request: actions/setup-node 7.2.0, next 16.5.0, eslint-config-next 16.5.0, @clerk/nextjs 7.11.0, eslint 10.16.0, vitest 5.1.2, @types/react 19.3.3. Audit at "high", licences, lint, typecheck, tests and build pass locally. Held: @types/node 26 (#57), because we run Node 24. Staff sign-in not tried by hand.
+
 ### 4 Dec 2026 · Paid evals (shared docs copy)
 
 Decisions §74.9 and the owner checklist. No portal code.
