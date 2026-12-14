@@ -17,6 +17,10 @@ Decisions §78.10 and the owner checklist. No portal code.
 
 The owner asked for two things after a look at the code: seeing the laptop's screen from the phone (nothing could do it; only website screenshots through a task) and keeping what Titan reads on the web (pages were cached 15 minutes in memory only, §44.5). Both are written as decisions to confirm: §78 (pictures of the screen and of an app's preview at chosen sizes, free and without daily limits, kept only on the laptop, a second factor for the screen, never in chats) and §79 (a local library of pages with why they were read, searched before paying for a search, never from private tasks). §44.5 points to §79. Owner checklist updated. No portal code.
 
+### 7 Dec 2026 · Dependency updates (Dependabot)
+
+Seven Dependabot updates in one pull request: actions/setup-node 7.2.0, next 16.5.0, eslint-config-next 16.5.0, @clerk/nextjs 7.11.0, eslint 10.16.0, vitest 5.1.2, @types/react 19.3.3. Audit at "high", licences, lint, typecheck, tests and build pass locally. Held: @types/node 26 (#57), because we run Node 24. Staff sign-in not tried by hand.
+
 ### 4 Dec 2026 · Paid evals (shared docs copy)
 
 Decisions §74.9 and the owner checklist. No portal code.
