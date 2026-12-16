@@ -9,6 +9,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 
 Decisions §85 and the owner checklist. No portal code.
 
+### 16 Dec 2026 · Feel: motion, depth and sound (shared docs copy)
+
+Decisions §84, the design notes and the owner checklist. No portal code.
+
 ### 16 Dec 2026 · An agent from a sentence (shared docs copy)
 
 Decisions §83 and the owner checklist. No portal code.
