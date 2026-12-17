@@ -8,7 +8,8 @@ import { hasSecondFactor, secondFactorRequired } from "./lib/two-factor";
 // that passed a second factor. Until Clerk Pro, PORTAL_TWO_FACTOR can switch
 // the second factor off (lib/two-factor.ts, decisions §37).
 // This keeps the pages closed; the data is protected again in Convex by
-// adminQuery/adminMutation (phase 5).
+// adminQuery/adminMutation, which check the role and a second factor and log
+// every view and change (lib/convex.ts).
 const isPublic = createRouteMatcher(["/sign-in(.*)", "/two-factor"]);
 
 export default clerkMiddleware(
