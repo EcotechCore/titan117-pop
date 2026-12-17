@@ -24,3 +24,27 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Actions use the Azure gradient with white text; never black (docs/notes/design.md). */
+.btn-action {
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: linear-gradient(135deg, #5b9dff 0%, #3a86ff 50%, #2fb4f0 100%);
+}
+.btn-action:hover {
+  filter: brightness(1.05);
+}
+.btn-quiet {
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 14px;
+  border: 1px solid rgba(20, 20, 24, 0.12);
+  background: #fff;
+}
+.btn-quiet:hover {
+  border-color: #3a86ff;
+  color: #3a86ff;
+}
