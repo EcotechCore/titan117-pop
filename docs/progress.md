@@ -5,6 +5,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 **Now:** **Phase 17 started (27 Nov 2026):** teams, roles, the audit log, the per-seat Team and Agency plans, shared agents and apps, built and tested end to end in memory (decisions §68); prices, white-label rules and a real team of three wait for the owner. phase 0 is done (14 Nov 2026): the empty portal is live behind staff sign-in. **Phase 16 (26 Nov 2026):** the marketplace's staff functions are in Convex; its screen comes with the portal's staff screens. **Next step:** phase 5 brings the first screens; before it, Clerk Pro with required two-factor and the removal of `PORTAL_TWO_FACTOR` (decisions §37).
 ## Log
 
+### 17 Dec 2026 · Phase 13: computer use and desktop recordings planned (decisions §89, docs copy)
+
+- **Copied from `titan117-web`:** decision §89, with its guardrail, registers, feature map and owner checklist. Computer use and desktop recordings run on the laptop only; the portal gets no new screen or table.
+
 ### 17 Dec 2026 · Phase 5: the error screens, alerts and audit (decisions §88, docs copy)
 
 - **Built in PR #82** (with web #103 and desktop #108): the portal's Errors screens (groups, a group's reports, Mark fixed), Alerts (a badge for a new group, one back after its fix, or 10 reports in an hour) and Audit, reading Convex through the staff Clerk application; each view logged through `adminAudit.logView`. Built before Clerk Pro at the owner's choice (§88.1); `PORTAL_TWO_FACTOR=off-until-clerk-pro` is for local development only. Not seen against a real Convex deployment with a staff sign-in (owner checklist).
