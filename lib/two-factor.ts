@@ -14,8 +14,9 @@ export function hasSecondFactor(claims: Record<string, unknown> | null | undefin
  * Two-factor is required unless PORTAL_TWO_FACTOR is exactly
  * "off-until-clerk-pro". Clerk's free plan has no multi-factor at all, so
  * until Clerk Pro the portal opens with sign-in only (decisions §37). Any
- * other value, a typo or no value keeps it required. The switch and this
- * exception are removed before phase 5, when the portal first shows data.
+ * other value, a typo or no value keeps it required. The owner chose to build
+ * the error screens before Clerk Pro (17 Dec 2026): the switch stays for
+ * local development only and goes with Clerk Pro (owner checklist).
  */
 export const TWO_FACTOR_OFF = "off-until-clerk-pro";
 
