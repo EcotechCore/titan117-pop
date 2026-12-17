@@ -227,7 +227,7 @@ Checked on 24 Nov 2026. Phase 13's first part reuses no code from these: the sch
 | [gitroomhq/postiz-app](https://github.com/gitroomhq/postiz-app) | Social scheduling, many platforms | AGPL | Ideas | `marketing/postiz` | AGPL: ideas only | `08b1e6b46f49` |
 | [umami-software/umami](https://github.com/umami-software/umami) | Privacy-friendly analytics for built sites | MIT | Ideas | `marketing/umami` | MIT. What to count and what not to keep (no cookies, nothing personal) taken as ideas; our counting runs in the site's own Worker on Cloudflare (decisions §63.8), no code used | `ec0ff50388c2` |
 | Listmonk, Mautic, Plausible | Newsletters, sequences, analytics | AGPL, GPL, AGPL | Ideas | `marketing/…` | Not cloned: ideas only from their public descriptions (lists with consent, double opt-in, sequences by day). Our own code (decisions §63) | |
-| OpenCut | Timeline video editor (15.15) | MIT *to check* | Code | — | Not used yet: the drag-and-drop timeline editor isn't built (decisions §63.10) | |
+| OpenCut | Timeline video editor (15.15) | MIT *to check* | Not used | — | Not cloned. The timeline editor is our own (decisions §87.2): it edits §62's scenes and draws them with our own engine, which OpenCut's clips-on-tracks model doesn't fit | |
 
 Checked on 24 Nov 2026. Phase 14's first part reuses no code from these: the brand kit, the posts and calendar, the video engine and the MP4 writer are our own (decisions §62). No new dependency.
 
@@ -252,6 +252,7 @@ Checked on 25 Nov 2026 (decisions §64). Phase 15 ships none of these as a depen
 | [licensee/licensee](https://github.com/licensee/licensee) | Licence detection: GitHub's licence API uses it; our own short matcher on the licence file's words | MIT | Ideas | `market/licensee` | MIT | `e56521d7e811` |
 | [gitleaks/gitleaks](https://github.com/gitleaks/gitleaks) | Secret scanning: a Go program (also our CI); ideas for our ten rules for add-ons | MIT | Ideas | `market/gitleaks` | MIT (Zachary Rice, 2019) | `5f6ec56cfa6f` |
 | [justjake/quickjs-emscripten](https://github.com/justjake/quickjs-emscripten) | The add-on sandbox: QuickJS compiled to WebAssembly (`quickjs-emscripten-core`, `@jitl/quickjs-wasmfile-release-sync`, `@jitl/quickjs-ffi-types`, 0.32.0, about 650 KB); QuickJS itself is MIT (Fabrice Bellard, Charlie Gordon) | MIT | Lib | `market/quickjs-emscripten` | MIT (Jake Teton-Landis, 2019–2024; QuickJS: Bellard and Gordon) | `7b7af98e4e69` |
+| [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) | Structure for our SEO skill pack (local SEO in six parts, content briefs with intent and information gain, keyword clusters by shared results with hub-and-spoke links, Google Business Profile): rewritten in our own words for our own tools; its Python scripts and statistics not used (decisions §86.15) | MIT | Ideas and text structure | `seo/claude-seo` | MIT (17 Dec 2026) | `f599db7b1f4d` |
 
 Checked on 26 Nov 2026 (decisions §66). Phase 16 ships one new dependency, quickjs-emscripten (three MIT packages, no further dependencies); Octokit, osv-scanner, gitleaks and licensee are ideas only. Nothing copied.
 
