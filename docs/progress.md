@@ -5,6 +5,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 **Now:** **Phase 17 started (27 Nov 2026):** teams, roles, the audit log, the per-seat Team and Agency plans, shared agents and apps, built and tested end to end in memory (decisions §68); prices, white-label rules and a real team of three wait for the owner. phase 0 is done (14 Nov 2026): the empty portal is live behind staff sign-in. **Phase 16 (26 Nov 2026):** the marketplace's staff functions are in Convex; its screen comes with the portal's staff screens. **Next step:** phase 5 brings the first screens; before it, Clerk Pro with required two-factor and the removal of `PORTAL_TWO_FACTOR` (decisions §37).
 ## Log
 
+### 17 Dec 2026 · Docs: computer use's follow-ups (copied from web)
+
+- Decision §89.18 records the follow-ups built in desktop #113 (the model for desktop apps picked in Settings, the click picture, Saved logins for desktop apps) and the owner's answers. The owner checklist is updated. Nothing changes in the portal.
+
 ### 17 Dec 2026 · Docs: the rest of computer use as built (copied from web)
 
 - Decision §89 gets "As built: the rest" (desktop #112, web #107) and §89.17, the owner's answers on the coding session's readings. external-services, the feature map and the owner checklist (checks for everything that never ran on a real desktop) are updated. Nothing changes in the portal.
