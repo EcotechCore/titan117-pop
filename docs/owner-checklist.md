@@ -141,6 +141,11 @@ Built on the branches `claude/ui-overhaul-v3` in the desktop and web repos (pop:
 - [ ] **Learning (§95):** memories, skill names and the closest past tasks still go into the prompt of the model the task uses, as before; sync now leaves out what the learning tools read or saved. Confirm both.
 - [ ] **Avatars:** confirm the palette, the face names (for example "Fierce") and the limits (50 avatars, 40-character names). Accessories and gradient bodies were left out (the engine paints one colour): say if you want them later. The shapes still need the trademark check of §9.
 - [ ] **Computer use's panel and companion:** check the words ("Using your computer", "Error", the default lines) and try them on a real task on this laptop. The window panel can't show "listening" or "you took over" (the engine doesn't tell the window); the companion on the screen does.
+- [ ] **The error face:** when a task fails, bloub's "alert" state turns the agent's body into a moving "!". At the size of the agent chip it reads as a lone mark. Say if errors should keep the face and add a red dot instead.
+- [ ] **The web pages the app opens (§98.9):** sign-in, sign-up, desktop sign-in, remote enable and pair, join and account now have the app's look. They replace §86.11 ("the website's look"). Signed-in states were checked against local mocks only, not real Clerk and Convex: sign in once on the preview and go through desktop sign-in, remote enable (with your second factor) and the account page.
+- [ ] **Clerk in dark mode:** Clerk's card stays light when the computer is dark, as before. Say if it should get Clerk's dark theme.
+- [ ] **FAQ and Learn** keep the website's black selected chip (the website's design.md). Say if they should follow the app's "no black selections" rule.
+- [ ] **`next dev` writes to `apps/web/AGENTS.md`** because `experimental.agentFeedback` is on in `next.config.ts`; the block asks agents to send feedback to Next.js. It was left out of the branch. Say whether to keep that setting.
 - [ ] **Try it:** from the desktop branch run `pnpm dev`, switch Settings → Appearance between Light and Dark, open a chat, open the context meter, build an avatar and put it on a chat, and look at a task's Activity.
 
 ## Computer use and desktop recordings (17 Dec 2026)

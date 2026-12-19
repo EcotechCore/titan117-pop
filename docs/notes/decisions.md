@@ -1466,7 +1466,7 @@ Asked for by the owner on 16 Dec 2026, after looking at OpenBot's app preview: "
 11. **Sign-in and first launch**, in the same look and the app's own words:
     - The lock screen: Titan's face on a raised tile over a faint dot grid, one Sign in button, and the line that files stay on this computer. Offline-for-14-days and no-plan use the same screen.
     - **New: a waiting state** after Sign in: "Finish in your browser", a spinner card, **Browser didn't open? Copy the link**, and Cancel.
-    - The browser page on titan117.com keeps the website's look (homepage-grid/design.md).
+    - ~~The browser page on titan117.com keeps the website's look (homepage-grid/design.md).~~ It has the app's look since §98.9.
     - **First launch** is a card over the blurred app with a three-part progress bar: Welcome (the team's faces, "You're signed in"), This laptop (memory, graphics and disk as three tiles, and a note on local models), What do you want to do first (five options) → **Meet Titan**. Skip setup on every step.
 12. **Build order, when confirmed:** the frame, the icon column and Settings first; then the Chats list; then Automations, Recordings, Library and the Marketplace screen; then sign-in and first launch. Each piece follows §84's motion and keeps every guardrail (approvals, laptop-only cards) as it is.
 13. **No new Convex tables, no new third-party services.** The marketplace uses §66's tables.
@@ -2262,6 +2262,7 @@ The owner's requests in chat on 19 Dec 2026 ("improve the UI in general everywhe
    - They are stored in the engine's meta table on this laptop. They are not in synced conversations (a test checks this), and none of their routes is a remote-control route.
 7. **The activity log** is a themed timeline: an icon for each kind, times only where they change, and a long log folded to its latest 30 lines.
 8. **Computer use's panel and companion** show the states listening, thinking, working, paused, done and error, with Stop, and "Esc twice to stop". This is UI only: no computer-use logic, permission or approval changed.
+9. **The web pages the app opens have the app's look:** sign-in and sign-up, the desktop sign-in, remote control's enable and pair pages, joining a team, and the account page. Grey frame, white cards, Figtree, Lucide icons (`lucide-react`) and the AA gradient for the one action; Clerk's own button takes the gradient too. They follow the system's dark setting, as before. This replaces §86.11's "the website's look" for these pages. The marketing site, FAQ and Learn keep the website's look (homepage-grid/design.md). Remote control and Team keep their layout and now use the AA gradient.
 
 ## 11. Deleting data
 
