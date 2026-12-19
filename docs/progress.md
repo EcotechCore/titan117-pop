@@ -5,6 +5,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 **Now:** **Phase 17 started (27 Nov 2026):** teams, roles, the audit log, the per-seat Team and Agency plans, shared agents and apps, built and tested end to end in memory (decisions §68); prices, white-label rules and a real team of three wait for the owner. phase 0 is done (14 Nov 2026): the empty portal is live behind staff sign-in. **Phase 16 (26 Nov 2026):** the marketplace's staff functions are in Convex; its screen comes with the portal's staff screens. **Next step:** phase 5 brings the first screens; before it, Clerk Pro with required two-factor and the removal of `PORTAL_TWO_FACTOR` (decisions §37).
 ## Log
 
+### 19 Dec 2026 · Docs: decision 99, computer use without extra questions (copied from web)
+
+- Decision §99, guardrails and the owner checklist. Nothing changes in the portal.
+
 ### 19 Dec 2026 · Docs: decisions 94–98, the UI overhaul v3 (copied from web)
 
 - Decisions §94–§98 (the AA gradient instead of tomato, learning on and local, the Ctrl+Alt+T talk key, Lucide icons, the dark theme and the desktop's composer, context meter and avatars), design.md 0.4, a guardrail that nothing learned leaves the laptop, the owner checklist and CLAUDE.md's design line. Nothing changes in the portal.
