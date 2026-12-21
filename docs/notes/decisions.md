@@ -101,6 +101,9 @@ Every decision taken so far, newest at the bottom of the table. Where this file 
 | 19 Dec 2026 | Layout v3 polish (**the owner's requests in chat**): a dark theme (System by default), sheets rounded on all corners, a 360px right panel, Markdown in answers, a context meter like Claude's with no model calls, the chat's settings in a row under the message box, avatars for chats, and an activity timeline | [98](#98-layout-v3-polish-dark-theme-composer-context-meter-avatars) |
 | 19 Dec 2026 | Computer use without extra questions (**the owner's answers in chat**, after testing the talk key): a talk-key task is a desktop task and a browser the user names is their installed app; Titan takes the mouse and keyboard without asking, resumes by itself 3 s after the user stops, and waits 3 s for a single-window app instead of a card, all under a new switch off by default; the talk key listens longer; one key press, one task | [99](#99-computer-use-without-extra-questions) |
 | 19 Dec 2026 | Learning first, a talk bar, and the rest of freefall (**the owner's request in chat**; details to be confirmed): a Learning screen in the icon column, app notes, preferences the user states remembered with Undo; a talk bar with Type instead and a Talk button; early transcription, spoken replies off by default and the language you speak; a timing log per action, more instant phrases and line commands, pointer tolerance, `find` through UI Automation; a local pointing model only after a check | [100](#100-learning-first-a-better-talk-bar-and-the-rest-of-freefall) |
+| 19 Dec 2026 | Every task is recorded and gets cheaper (**the owner's request in chat**; details to be confirmed): every finished task keeps its steps on the laptop for 30 days and nothing is deleted without telling the user; learning is on by default with no switch, and every finished task is learned by itself as a draft when that is free, and asks only when learning costs credits; finished browser and computer-use tasks become recordings that replay without AI, connected services' reading tools become recipe steps, judgement keeps one AI step; paying, ordering, sending, publishing and deleting still ask every time; every replay checks its result; a broken step is repaired by a local model first; the saving is shown only as measured; no models with refusals removed; a game coach that never presses a key comes later, playing games for the user is not taken | [101](#101-every-task-is-recorded-and-gets-cheaper) |
+| 21 Dec 2026 | We don't judge, scan or lock user content; acceptable use through providers (**the owner's decision in chat**): the per-action permission layer stays (it governs what agents **do** — files, shell, network, browser — and never reads content); we add no content filter of our own and never scan or lock chats, which live on the laptop; with a local model or the user's own key nothing reaches our servers; the one exception is credits through our OpenRouter proxy, where our terms pass OpenRouter's and the chosen model provider's usage policies through to the end user, and we may suspend an account on a provider or legal report or for non-content abuse (reselling or sharing credits, attacking our service, breaking the law) — none of it needs reading chats; a short acceptable-use policy in our own name, its wording checked against OpenRouter's current terms before the legal pages (**to verify**, owner checklist) | [102](#102-we-dont-judge-scan-or-lock-user-content-acceptable-use-through-providers) |
+| 21 Dec 2026 | A security-testing agent, for daily value where paid tools (Aikido and the like) are yearly (**the owner's decision in chat**): an agent on the laptop that runs open-source scanners and uses a model for triage, fixes and a report, in two steps — **Step 1 (built first):** scan and fix the user's own repo and black-box recon and config checks (dependency vulnerabilities, leaked secrets, exposed API docs, CORS, security headers, TLS, missing rate limiting, OIDC or scope leaks, verbose errors), low refusal risk; **Step 2 (gated):** active credentialed testing (IDOR/BOLA/BFLA, privilege escalation, business-logic abuse) only against ownership-verified targets (localhost always, or a domain verified by a DNS record or a server file), each active scan through the permission layer with rate limits and no bulk target lists — the ownership check is a guardrail on **actions**, not content, keeping us consistent with §102. MIT/Apache tooling only (ProjectDiscovery `subfinder`/`httpx`/`tlsx`, `nuclei`, Gitleaks, `ast-grep`, plus our own templates and rules; **not** TruffleHog (AGPL) or Semgrep/Opengrep (LGPL engine, restricted rules)); recommended models noted with zero-data-retention or local routing a hard default (a report is the user's own weaknesses); the report is the customer's **own self-assessment**, never styled as a named firm's signed attestation; the retest loop ties to §101 (replay each finding's PoC free on every deploy) | [103](#103-a-security-testing-agent-step-1-scan-and-fix-step-2-gated-active-testing) |
 | 2 Dec 2026 | Remote page (asked for by the owner; **details to be confirmed**): linked from the account and team pages; replies in an existing task, which ask again whatever was always allowed in it on the laptop; the agent and model chosen from what the laptop offers | [70](#70-remote-replies-and-the-agent-and-model) |
 | 29 Nov 2026 | The website takes the desktop's **Azure** accent (owner's request): the Azure gradient and blues replace tomato on the site, shared pages and the signed-in pages; the tomato palette stays in the CSS, commented, to switch back; Titan's eyes and the logo's hover stay tomato. Replaces §67's "the website keeps tomato" | [69](#69-the-website-takes-the-azure-accent) |
 | 27 Nov 2026 | The desktop's layout v2 (**to be confirmed**): our own version of the Antigravity app's layout and palette (no logo, icons or exact details of theirs): a grey window with the chat and the right panel as white rounded sheets, the right one a drawer; a short sidebar with folders and their tasks nested (the engine keeps a task's folder) and Customize for the settings-like screens; steps folded into one line; a floating message box. The **Azure** gradient with white text replaces tomato for actions in the app (Send included); no black buttons still; Titan stays tomato; the website and logo keep tomato. Faint grey `#6c7277` for 4.5:1; white on the gradient is below 4.5:1 on the owner's choice | [67](#67-the-desktops-layout-v2-and-the-azure-accent) |
@@ -1987,7 +1990,7 @@ Four commits (`95ed4bb`, `d4f3877`, `47ee007`, `beb3613`); freefall's entry in `
 - [x] Read this section, §89 and guardrails §4–§5. Read freefall in `C:\Users\dniss\Officials\titan117-references\auto\freefall` (start with `src/freefall/brain/loop.py` `_turn` and `dispatcher`, `commands.py`, `brain/stream_guard.py`, `brain/prompt.py`, `capture/gate.py`, `capture/ring.py`, `elements.py`, `clients/windows/src/uia.rs`, `BENCHMARKS.md` and `scripts/bench_speed.py`). Anything translated goes in `SOURCES.md` with the MIT notice.
 - [x] **Step one:** (built in desktop #116; see "As built: step one") numbered controls (item 4), the always-ready screen (item 5), lines run while the model writes (item 6), the speed test (item 7). Denial tests: a refused line stops the rest; a repeated line runs once; an unreadable line stops the turn; `#N` for a control that changed is refused; a final-step control named by `#N` asks; frames never show a window that isn't approved and never reach the disk.
 - [x] **The owner's additions (item 13):** (built in desktop #118) the "Go on after I say yes" switch, and the plan card's "Don't ask for final steps in this task" box (laptop only, off by default; paying, ordering and deleting still ask). Denial tests: the box can't be ticked from a paired device or by an agent; with it ticked, a pay, order or delete control and an unreadable control still ask; it lasts for that task only; recordings keep asking.
-- [ ] freefall's notice in the third-party licences file shipped with the app.
+- [x] freefall's notice in the third-party licences file shipped with the app (`resources/THIRD-PARTY-NOTICES.md`, packed with the app; checked again in session B of §100).
 - [x] **Step two:** (built in desktop #118; item 10 only in part, see item 14) instant phrases (item 8), the small model (item 9), input to the window (item 10). Tests: a phrase never presses a final step; the small model's "yes, go on" never skips an ask; input sent to a window falls back to the real mouse when the app ignores it, and the pause still works then.
 - [x] Update `docs/progress.md`, the owner checklist and this section with what was built and seen (the docs on Opus).
 - [x] **"Submit" asks** (item 14) (built in desktop #121, merged with CI green; not yet tried on the laptop): add it to the submit kind in `final-step.ts`, the helper's copy and the browser tools' list (§43.4), with tests that a form's Submit asks in both, and that the plan card's box lets it through in computer use only.
@@ -2398,24 +2401,285 @@ Every rule of §89–§99 stays. In particular: paying, ordering and deleting as
 Two sessions, each in its own worktree, from desktop `main`. Their files barely overlap; whoever merges second resolves `settings.ts` and the Settings rows.
 
 **Session A: learning and voice** (items 1–8)
-- [ ] The Learning screen in the icon column, with its tabs, the "learned lately" line, and Memory and Skills moved out of Settings (item 1). Tests: nothing learned reaches a sync route (§95's test extended).
-- [ ] App notes (item 2). Tests: a note reaches the model only in its app; a note can't be added from screen or tool text; secret-looking notes refused.
-- [ ] Stated preferences remembered with Undo (item 3). Tests: saved from the user's words; never from a page, file, email, screen or tool result; secrets dropped; a newer preference replaces the older.
-- [ ] What was learned in computer-use and talk-key prompts (item 4), with tests.
-- [ ] The talk bar (item 5). Tests or a check: it never opens while a task acts; it is left out of the pictures; Type instead sends the same way as speech. Screenshots for the owner, light and dark.
-- [ ] The Talk button (item 6), with the first-time microphone ask.
-- [ ] Early transcription (item 7), with tests on recorded samples: a pause then silence sends early; a pause then more speech replaces the draft.
-- [ ] Read answers aloud and the language setting (item 8). Tests: off by default; Esc stops the voice; the language reaches Whisper and the prompt.
+- [x] The Learning screen in the icon column, with its tabs, the "learned lately" line, and Memory and Skills moved out of Settings (item 1). Tests: nothing learned reaches a sync route (§95's test extended).
+- [x] App notes (item 2). Tests: a note reaches the model only in its app; a note can't be added from screen or tool text; secret-looking notes refused. Built without the offer after a task ("Remember this for Outlook?"): notes are written on the Learning screen only, for now.
+- [x] Stated preferences remembered with Undo (item 3). Tests: saved from the user's words; never from a page, file, email, screen or tool result; secrets dropped; a newer preference replaces the older.
+- [x] What was learned in computer-use and talk-key prompts (item 4), with tests.
+- [x] The talk bar (item 5). Tests or a check: it never opens while a task acts; it is left out of the pictures; Type instead sends the same way as speech. Screenshots for the owner, light and dark. Built and seen, light and dark (19 Dec 2026, desktop `claude/d100-learning-voice`).
+- [x] The Talk button (item 6), with the first-time microphone ask.
+- [x] Early transcription (item 7), with tests on recorded samples: a pause then silence sends early; a pause then more speech replaces the draft.
+- [x] Read answers aloud and the language setting (item 8). Tests: off by default; Esc stops the voice; the language reaches Whisper and the prompt.
 - [ ] A real run on the laptop: the Talk button, a spoken request in Romanian, Type instead, and "Remembered: …" with Undo.
 
 **Session B: computer use** (items 9–14)
-- [ ] The timing log and its table (item 9). Tests: no picture, typed text or window title is written; 14 days kept.
-- [ ] The new phrases (item 10). Tests: a press or click on a pay, order or delete control asks; "a little more" only within 15 s; a mail draft is never sent.
-- [ ] The new lines (item 11). Tests: everything held is released on every kind of stop; `inspect` is read-only; `focus #N` refuses a password field.
-- [ ] Pointer tolerance (item 12). Tests: drift under the limit doesn't pause with Assistive; a click or key does.
-- [ ] `find` through UI Automation and the `inspect` fallback (item 13). The pointing model only after its check.
-- [ ] Item 14's three pieces, with tests for the last two.
+- [x] (built in desktop branch `claude/d100-computer-use-274ebd`) The timing log and its table (item 9): a `computer_timings` table in the laptop's database, the panel's Times button, `pnpm bench:computer --real`. Tests: no picture, typed text or window title is written; 14 days kept.
+- [x] (built in desktop branch `claude/d100-computer-use-274ebd`) The new phrases (item 10). Tests: a press or click on a pay, order or delete control asks; "a little more" only within 15 s; a mail draft is never sent.
+- [x] (built in desktop branch `claude/d100-computer-use-274ebd`) The new lines (item 11): `move`, `hold`/`release`, `inspect`, `focus #N`, `open "…"`, `find "…"`. Tests: everything held is released on every kind of stop; `inspect` is read-only; `focus #N` refuses a password field.
+- [x] (built in desktop branch `claude/d100-computer-use-274ebd`) Pointer tolerance (item 12), in Settings → Computer use. Tests: drift under the limit doesn't pause with Assistive; a click or key does.
+- [x] (built in desktop branch `claude/d100-computer-use-274ebd`) `find` through UI Automation and the `inspect` fallback (item 13). **The pointing model: checked 19 Dec 2026, not built.** Its card (SteelmanLabs/Dexter-1-0.8B) says Apache 2.0, but it is served from a GPU server, and on its own words local inference on a Mac takes 700 ms or more a step; it says nothing of Windows or a processor alone. It doesn't meet "under about 300 ms on a Windows laptop's processor" (see `external-services.md`).
+- [x] (built in desktop branch `claude/d100-computer-use-274ebd`) Item 14's three pieces, with tests for the last two: the notice; a run whose every step is refused stops after three turns; keys pressed before a card opened never answer it.
 - [ ] A real run on the laptop with the built app, with the timing table's numbers in the progress log.
+
+## 101. Every task is recorded and gets cheaper
+
+The owner's request in chat on 19 Dec 2026, after research into self-learning agents: "if we are able to build the best self learning app based on what users do and make each repetitive task cheaper this is the newest big thing"; "we should always learn everything but it is important to sometimes ask"; "I would not like to delete it before letting the user know"; "we should focus on every task". Planned on Fable 5.2. Where an item says **(recommended)**, it is our reading, which the owner confirms in the owner checklist.
+
+It builds on §74 (learned tasks), §61 and §89.9 (recordings that replay without AI), §95 (all local) and §100 (the Learning screen). Every rule of §74 and §89–§100 stays. In particular: paying, ordering, sending, publishing and deleting ask every time (§93); no approval is stored (§74.3); Never apps; password fields; text on the screen, in a page or in a file never adds a step.
+
+**What was read** (19 Dec 2026; ideas only, no code taken):
+- OpenAI's Codex Record & Replay, on its own docs page: the user records a demonstration and gets a skill. macOS only, not in the EEA, the UK or Switzerland, and the skill is replayed by the model, so every run costs.
+- Agent Workflow Memory (ICML 2025): saved workflows raised success by 24.6% and 51.1% (relative) on two web benchmarks.
+- "Terminal Agents Suffice for Enterprise Automation" (2026): saved procedures made tasks 43.7% and 23.9% cheaper on two platforms, and slightly dearer on a third. So a saving has to be measured, not assumed.
+
+### The promise
+
+1. **"Do it once with AI. After that it's free, or cheaper."**
+   - A replay that uses no AI costs nothing. A task with a part that needs judgement costs less, never nothing, and the app says "cheaper" for it, not "free".
+   - The app never claims a saving it didn't measure (item 8).
+
+### Recording
+
+2. **Every finished task keeps its steps.**
+   - **What is kept:** the request, each step's tool and input, for a desktop or browser step the app or site and the control's id, name and kind, the order, how long it took and what it cost.
+   - **What is never kept:** screenshots, what a password field held, and anything that looks like a key, password or card number (as in the logs, guardrails §8).
+   - **Where:** on the laptop only, like everything learned (§95). No sync, no team package, no remote command. No new Convex table.
+   - **How long: 30 days (recommended), and never deleted without telling the user.** After 30 days the Learning screen says "9 records are older than 30 days", with **Keep**, **Learn** and **Delete**. Until the user answers, they stay.
+   - A task the user deletes takes its record with it, as today.
+   - This replaces §89.10's "deleted with the task" only in that the step list now has its own 30 days. The small pictures around each click still go with the task.
+3. **Learning is on by default, for every task** (the owner, 19 Dec 2026: "this learning feature needs to be on by default, and every task, every one").
+   - **No switch**, as §95 says for the rest of learning. Recording (item 2) and learning both run for every finished task, of every kind in item 4, wherever it started.
+   - **Every finished task is learned by itself when learning it is free:** its same steps (§74), or its conversion to a recording (item 4). No question is asked. The result is a **draft** on the Learning screen, and the task's last line says so: "Learned. Next time this is free."
+   - **A task that can't be learned** says why in one line on the Learning screen ("a click had no control to name"), and keeps its record.
+   - **Learning that needs a model call** ("AI writes it", §74) costs credits, so it isn't done silently (recommended): Titan asks once, with the price, "Learning this costs about $0.03 once. Learn it?". The owner may switch this to "always, within the task's limit" in the owner checklist.
+   - **Titan sometimes tells the user, not every time:** the line under the task, and the Learning screen's "Learned 3 things this week" (§100.1). No card and nothing to answer.
+   - **Learned is not the same as trusted.** A draft runs by its button. It runs from a matching request or a schedule only after the user called a run right (item 5, §74.5). This is what keeps "every task" safe.
+   - **Alike tasks are one learned task:** a request alike an earlier one updates that draft instead of making another (numbers and dates ignored, as §74.1), so the list doesn't fill with copies.
+
+### Every kind of task
+
+4. **Each kind gets the cheapest replay that is still safe.**
+
+   | Kind of task | How it is learned | Cost of a run |
+   |---|---|---|
+   | Files, documents, sheets, commands, reading pages | Same steps, or AI writes the recipe (§74), as today | Free |
+   | Titan's own browser | The finished task becomes a browser recording (§61) | Free |
+   | Desktop apps (computer use) | The finished task becomes a desktop recording (§89.9) | Free |
+   | Connected services | Their reading tools become recipe steps | Free |
+   | A part needs judgement (a summary, a choice, a reply) | Fixed steps, then one AI step (§74.2) | Cheaper |
+   | Mixed (a file, then a site, then Excel) | One recipe whose steps run the recordings above | Free or cheaper |
+
+   - **Browser and desktop:** only a step that named its element or control can be converted (role and name, or the control's id, name and kind), with the several ways to find it again that recordings already keep (§61.10, §89.9). A click at a bare point on the screen is not converted. A task with such a step is refused with the reason, and may be learned "with AI" instead (§89.9), at credit prices.
+   - **Connected services:** only tools their server marks as read-only, as §76.4 does for events. A tool that writes, sends or changes something is never a learned step.
+   - **Judgement:** the AI step runs on a smaller or a local model once a trial run with it was called right; otherwise on the task's model.
+   - **Mixed:** `recording_run` is already a recipe tool (§74.2), so a recipe chains recordings with file steps. What one part found reaches the next only as data (§74.3).
+5. **What does not change.**
+   - A step that pays, orders, sends, publishes or deletes is never replayed by itself: the replay stops at it and asks, every time, as a recording does (§89.9).
+   - A learned task or converted recording starts as a **draft**, with its steps shown on the Learning screen: its sentence and schedules work only after the user calls a run right, and stop after a wrong one or three failures in a row (§74.5).
+   - Every call still goes through the permission layer when it runs.
+
+### Trust
+
+6. **Each replay checks its result.** Every learned task has at least one check that fails when the result is wrong: the file exists and isn't empty, the window or control expected at the end is there, the page shows the expected text. A run that fails its check is never counted as right or as a saving, and hands over as the task says (§74.5).
+7. **A broken step is repaired, in the cheapest way first.**
+   - First a local model, from the control list as text (name, kind, id), with no pictures and no credits.
+   - Then the task's model with pictures, at credit prices, inside the task's cost limit (§72, §89.8).
+   - The fix is a draft again, with the changed step shown.
+   - **Local repair is promised to users only after a trial shows it works** (item 10).
+
+### Showing it
+
+8. **The saving is shown, and only what was measured.**
+   - For each learned task: what the first AI run cost, the runs, how many were right, and what repairs and AI steps cost since.
+   - **Saved** = the first run's cost × the right runs, minus what those runs cost. A run that failed, failed its check or was called wrong counts nothing.
+   - **Time saved** only from measured times: the AI run's time minus the replay's.
+   - The Learning screen (§100.1) shows the month's total, for example "Saved $41 and 6 hours this month", and the task's own line after a run: "Free this time. $0.06 the first time."
+   - All of it is counted on the laptop (§74.7). Nothing is sent to us.
+
+### Models
+
+9. **Small local models, as they are.**
+   - Used for repair (item 7) and for the one AI step (item 4), when the user has one.
+   - **No models with their refusals removed.** The owner asked about Heretic. It removes a model's refusals and does not make it cheaper or better. A model that controls a laptop keeps its own caution as a second safeguard behind the permission layer. Heretic's code is AGPL-3.0, so ideas only (§4), and none are taken.
+   - Seeing the screen with a local model still waits for §89.7's check.
+
+### Proof
+
+10. **The claim is made only from our own numbers.** `pnpm eval:learning` (§74.9) grows to cover every kind in item 4: real tasks, each done once with AI, then replayed 5 times on changed data. It reports, per kind, how many could be learned, how many replays were right, how many repairs worked (local and paid), and the cost before and after. It stops at $5. The website and the app quote only that report.
+
+### Later, not built now
+
+11. **A game coach** (the owner: "a coach that watches and talks but never presses a key").
+    - It looks at the screen and talks; it never clicks, types or moves a controller.
+    - A review after a round or a level by default, since watching live costs a picture every few seconds. Live comments only in single-player games (recommended).
+    - Before a game is named as supported, its own rules on outside help are read (guardrails §11b).
+    - Its own decision and phase, after items 1–10 work.
+
+### Not taken
+
+- **Playing a game for the user.** A model step takes seconds and a platform game needs a decision every few tens of milliseconds. In online games it would get users banned: Valve now kicks for input automation in Counter-Strike 2 and VAC bans are permanent (Valve's own support page, read 19 Dec 2026).
+- A learned task that pays, orders, sends, publishes or deletes without asking.
+- Syncing or sharing records, recordings or savings (§95).
+- Heretic, or any model with its refusals removed (item 9).
+
+### For the coding session (Fable)
+
+Desktop, from `main`, after §100's session A (the Learning screen). In this order:
+
+- [ ] **First, see a desktop recording replay in the built app** (§89.9; still on the owner checklist). The converters depend on it.
+- [ ] The step record with its 30 days and the "older than 30 days" line (item 2). Tests: no picture, password or secret is written; nothing is deleted before the user answers; no sync, team or remote route reads it (§95's test extended).
+- [ ] A finished computer-use task to a desktop recording (item 4). Tests: named controls convert and replay to the same result in a test app; a bare-point click is refused with the reason; a pay, order or delete step stops and asks.
+- [ ] A finished browser task to a browser recording (item 4), with the same tests.
+- [ ] Read-only connector tools as recipe steps (item 4). Tests: a tool not marked read-only is refused.
+- [ ] Mixed tasks through `recording_run` (item 4). Tests: what a part found reaches the next only as data.
+- [ ] Learning on by default for every task (item 3). Tests: there is no setting that turns it off; every kind of finished task ends as a draft or with its one-line reason; a draft never runs from a request or a schedule before a run was called right; a model call to learn asks first with its price; an alike request updates the draft instead of adding one.
+- [ ] A check on every learned task (item 6). Tests: a failed check counts no saving and hands over.
+- [ ] Repair, local first (item 7). Tests: the fix is a draft; the paid step stays inside the cost limit.
+- [ ] The savings numbers and their place on the Learning screen (item 8). Tests: failed and wrong runs count nothing; nothing is sent.
+- [ ] `pnpm eval:learning` for every kind (item 10), with its report in `test/live/results/learning.md`.
+- [ ] A guardrails line for items 2, 4 and 5 with the tests that enforce it, and `recipe.ts`'s tool list changed only as item 4 says.
+- [ ] A real run in the built app: an Excel task done once with AI, learned, then run again on another month with no AI, and the saving shown.
+
+## 102. We don't judge, scan or lock user content; acceptable use through providers
+
+The owner's decision in chat on 21 Dec 2026, settling how Titan117 treats what users write and make: we are a tool, not a judge. Planned on Fable 5.2. Where an item says **(to verify)**, it is checked against the vendor's own terms before the legal pages, not invented (owner checklist).
+
+It builds on §29 (browser automation is the user's choice; we never bypass CAPTCHAs), §31–§32 (local by default; only OpenRouter through our credits), §43 (the permission layer governs actions), §93 and §96 (protections are the user's switches) and §95 and §101 (learning stays on the laptop). Every rule of those stays.
+
+### The principle
+
+1. **We don't judge, scan or lock user content.**
+   - Titan117 adds **no content filter of its own**. We never read, scan, score or lock a user's chats, files, prompts or outputs to decide whether they are allowed.
+   - The per-action **permission layer stays** (§43, `03-architecture.md`). It governs what agents **do** on the laptop — files, shell, network, the browser — and asks or refuses by the *action*, never by the *content*. Seeing that a step writes a file is not judging a chat.
+   - **Chats live on the user's laptop** (§32). With a local model or the user's own API key, a request and its answer **never reach our servers** (§40). There is nothing for us to scan even if we wanted to.
+
+### The one exception: our OpenRouter credits
+
+2. **When a user pays with our credits, their traffic goes through our OpenRouter proxy, in our name** (§12, §31, §35). That is the only time a user's model traffic touches a service we run, so three things follow — none of which needs us to read chats:
+   - **(a) Usage policies pass through.** The user's contract is with **us**, not OpenRouter. So our terms must pass OpenRouter's acceptable-use terms, and the chosen model provider's usage policy, **through to the end user** (OpenRouter requires that our users agree to each model's terms; **to verify** against OpenRouter's current terms and each provider's Model Terms before the legal pages).
+   - **(b) We may suspend an account** on a provider's or a lawful authority's report, or for **non-content abuse** we can see without reading chats: reselling or sharing credits (item 3), attacking our service, or breaking the law. Suspension is on the *account and its proxy usage*, never on the contents of a conversation.
+   - **(c) None of this requires reading chats.** The proxy already records only metadata (`proxyCalls`: model, time, cost — never the prompt or the answer, §11). A provider's report names an account, not a conversation we hold.
+3. **Non-content abuse, defined.** The only things that get an account suspended, all visible from account and usage data and never from chat content: sharing or reselling credits or a seat; automated abuse of the proxy or our service; using our account to evade a provider's own ban; and unlawful use a provider or a court tells us about. Everything a user writes or makes, within the law and the providers' usage policies, is theirs.
+
+### The acceptable-use policy (draft, in our own name)
+
+4. **A short acceptable-use policy, written as Titan117's own** (draft below; the lawyer reviews the wording for the legal pages, owner checklist). It is not a content filter — it is the contract term that lets credits flow through our proxy and lets us act on a report.
+
+   > **Titan117 Acceptable Use (draft, 21 Dec 2026 — pending legal review)**
+   >
+   > Titan117 runs on your computer and works for you. We do not read, scan or filter what you write, build or ask of your agents.
+   >
+   > **Your own models and keys.** When you run a local model or use your own API key, your prompts and results never pass through us; this policy's model-provider terms do not apply to that traffic (your agreement is then directly with that provider).
+   >
+   > **Titan117 credits.** When you pay with Titan117 credits, your model requests run through our provider (OpenRouter) on our account. For that traffic you agree to follow OpenRouter's acceptable-use terms and the usage policy of whichever model you choose, as if they were ours — because your agreement for that traffic is with us. We pass these through unchanged; we don't add rules of our own.
+   >
+   > **What gets an account suspended.** We may suspend or limit an account when a model provider or a lawful authority reports it to us, or for abuse we can see without reading your content: sharing or reselling credits, attacking or overloading our service, or using Titan117 to break the law. We act on the account, not on the contents of your conversations.
+   >
+   > **What we don't do.** We don't moderate, rank or lock your chats, files or outputs. Running Titan117 responsibly, and within the terms of any model or service you use through it, is yours to do.
+
+### Verification and legal
+
+5. **To verify before the legal pages** (owner checklist; `external-services.md`): OpenRouter's **current** terms (the register notes the 31 Aug 2026 version) for exactly what they require us to pass to end users, including each provider's Model Terms; and that funding one account and passing these through is covered by OpenRouter's written OK (§12, §33.5). We note what OpenRouter requires; we don't invent it.
+6. **Legal review.** The acceptable-use wording goes to the Romanian lawyer with the other legal pages (§41, owner checklist), alongside the terms, privacy policy and the content rules already there for shared pages (§44, §50).
+
+### Not changed
+
+- The per-action permission layer and every approval (§43, §93).
+- Protections are the user's switches, off by default except "ask before paying, ordering and deleting" (§96).
+- Shared pages still have a Report button and takedown (§44, §50) — that is about pages the user **publishes to others**, not private content.
+
+## 103. A security-testing agent (Step 1: scan and fix; Step 2: gated active testing)
+
+The owner's decision in chat on 21 Dec 2026: a security-testing agent that gives daily value where paid tools (Aikido, Snyk and the like) charge by the year, built on open-source scanners with a model for triage, fixes and a professional report. **Confirmed scope: both steps** (Step 1 first to ship, Step 2 scoped behind the ownership rule). Planned on Fable 5.2. Where an item says **(recommended)**, it is our reading, which the owner confirms in the owner checklist.
+
+It builds on §102 (we check actions and ownership, not content — the ownership rule in Step 2 is what keeps this consistent with "we don't judge content"), §43 (the permission layer and the network policy), §89–§100 (computer use and the browser), §101 (record a task, replay it free) and §4 (licence-clean reuse). Every rule of those stays: each active scan goes through the permission layer; nothing bulk; the network policy holds.
+
+**Positioning (decided):** "**you choose the model, including private and offline ones**" — never "uncensored AI". The value is an authorized self-assessment the user owns, run as often as they like, that catches regressions between the signed pen tests auditors still require (item 8).
+
+### Two steps
+
+1. **Step 1 — scan and fix (built first; low refusal risk).** The agent works on the **user's own repository and their own running systems**:
+   - **Code and dependencies:** dependency vulnerabilities (OSV, as §66.5 already uses), leaked secrets, and static code findings.
+   - **Black-box recon and config checks on the user's own targets:** exposed API docs or Swagger, CORS, security headers, TLS, missing rate limiting, OIDC or scope leaks, verbose error disclosure.
+   - A model does **triage, fixes and the report** (item 6). Fixes are proposed as a diff through the code builder's approval (§54), never pushed on their own.
+   - This is a self-assessment of the user's own code and configuration, so refusals are rare.
+2. **Step 2 — active credentialed testing (gated behind ownership).** Active checks that send real requests: IDOR/BOLA/BFLA across endpoints, privilege escalation, business-logic abuse.
+   - **Only against ownership-verified targets.** `localhost` and the loopback are always allowed. Any other host must be **verified owned** first (item 3).
+   - **Each active scan goes through the permission layer** (§43) with **rate limits** and **no bulk target lists** — one owned target at a time, never a list of hosts.
+   - **This is the scope guardrail that keeps §102 true.** We never look at the *content* of what the user tests; we check that they **own the target** and that each **action** is allowed. It is a check on ownership and actions, not on content.
+   - Refusals bite most here, so Step 2 uses the model levers in item 5.
+
+### Ownership verification (Step 2)
+
+3. **How a target is proven owned**, before any active scan touches it:
+   - **localhost / 127.0.0.1 / ::1:** always allowed, no proof.
+   - **A domain:** a **DNS TXT record** with a token we generate (`titan117-verify=…`), or a **file we name served over HTTPS** from the host (for example `/.well-known/titan117-verify.txt`). Either proves control of the host.
+   - The proof, the target and the time are kept **on the laptop** with the scan; a proof expires (recommended: 90 days) and re-verifies. No bulk import of targets; each is verified on its own.
+   - A target that fails verification is refused with the reason. Nothing active runs against an unverified host, ever.
+
+### Tooling (licence-clean, §4)
+
+4. **Open-source, MIT/Apache only, in our ecosystem; each verified in `open-source-references.md` before use** (licences checked 21 Dec 2026):
+   - **Recon:** our own DNS and certificate-transparency code, plus ProjectDiscovery `subfinder`, `httpx` and `tlsx` (MIT).
+   - **Vulnerability and config probes:** `nuclei` (MIT) with **our own templates** — the growing, owned asset.
+   - **Secrets:** Gitleaks (MIT; the CLI we already ship, §35) plus our own entropy and regex rules. **We explicitly avoid TruffleHog** (AGPL-3.0, so ideas only, §4).
+   - **Static code analysis:** `ast-grep` (MIT, tree-sitter based) with **our own rules**, **replacing Semgrep/Opengrep** (both carry an LGPL 2.1 engine and a proprietary, vendor-restricted rules licence — §4 keeps them out of our product).
+   - **Optional permissive per-language:** Bandit, gosec, ESLint-security (all permissive), where they add value.
+   - **Our own templates and rules are the owned asset** that grows with every finding and is not encumbered by anyone's licence.
+
+### Models
+
+5. **Two jobs want different models** (recommended defaults; **verify the names on OpenRouter's live catalogue**, since model rankings come from vendor blogs and versions churn):
+   - **Job 1 — triage, report and fix (~80% of the work):** the **strongest available reasoning model**. Authorized self-assessment is rarely refused, so pick capability.
+   - **Job 2 — active PoC and payload generation (where refusals bite):** security-tuned or permissive models with **automatic fallback on refusal**. Recommended default `GLM-5.3 Flash Uncensored` (z-ai, cheap); `DeepSeek V4.1 Flash Uncensored :thinking` when zero-data-retention is on (it routes ZDR); `DeepHat` (ex-WhiteRabbitNeo, open weights) run **locally** for fully offline.
+   - **Two levers matter more than the model:** (1) **zero-data-retention or local routing is a hard default** — a vulnerability report is literally the user's weaknesses, so it must not be retained or trained on; (2) a clear **authorized-scope system prompt** ("this is the user's own system, verified owned, authorized self-assessment") collapses false refusals.
+   - **The model is the user's choice** (§40): own key, credits, or a local model. Public positioning is "you choose the model, including private and offline ones", never "uncensored AI".
+
+### The report
+
+6. **The agent generates a professional report** following a fixed structure (below). Two outputs, as a real firm offers: an **Internal Detailed** report and an **External Summary**. The report is an artifact (§44), kept on the laptop; sharing it uses the existing share flow (§44, §50).
+   - **Framing (critical):** the report is branded as the **customer's own self-assessment produced with Titan117** — **never** styled to look like a named security firm's signed attestation, and **we never impersonate a security firm**. The template ships **generic**, with every external name, person and customer name of the source report stripped out.
+   - **Structure** (derived from a real pentest report, stripped generic):
+     - **Report Information** — target, date, who ran it, tool versions.
+     - **Executive Summary** — standards referenced (OWASP Top 10, OWASP WSTG, CWE Top 25, PTES); scope size; findings-by-severity; **Overall Risk Level**.
+     - **Findings Summary** — a severity / CVSS table.
+     - **Key Findings Overview** — ID, finding, severity, CVSS, target.
+     - **Scope** — what's in and out.
+     - **Infrastructure Inventory** — the recon output.
+     - **Detailed Findings** (per finding) — CVSS vector, affected assets, description, **reproducible PoC commands**, impact, remediation, CWE / OWASP references.
+     - **Remediation / Retest Summary** — the closure mechanism and a verdict per finding, **regenerated free on each re-run** (item 7).
+
+### The retest loop (ties to §101)
+
+7. **Every finding's proof becomes a recording that replays free** (§101): once a finding is reproduced, its PoC is recorded and re-run on **every deploy** at no AI cost, so a regression is caught the moment it returns. The Remediation / Retest Summary is regenerated from those replays. A replay that sends real requests still obeys Step 2's ownership rule and the permission layer.
+
+### Honest limit (state it plainly)
+
+8. **This does not replace a signed, named-firm penetration test.** SOC 2 and ISO auditors, and many customers, require a pen test signed by a named firm; our self-assessment does **not** satisfy that. What it does: **lower how often** you need one, and **catch regressions between** them. The app and the website say exactly this — no more.
+
+### Where it lives
+
+9. **On the laptop, local-first.** Scan runs, findings and reports are kept on the laptop like everything else the user owns (§32, §95), with the retest recordings (§101). **No new Convex table** (so nothing to add to §11). Sharing a report is the existing shared-artifact flow (§44), the user's choice.
+
+### Verification and owner items
+
+10. **To confirm or check** (owner checklist):
+    - Each tool's licence in `open-source-references.md` before it ships (§4).
+    - The recommended model names against OpenRouter's **live** catalogue, and that **active PoC generation through our credits** does not fall foul of OpenRouter's terms (the register notes the 31 Aug 2026 terms forbid adversarial "red teaming" without written approval, and model and stealth terms forbid generating malicious code): **default Job 2 to the user's own key or a local model**, and ask OpenRouter in writing before routing active testing through our proxy (`external-services.md`, **to verify**).
+    - That the generic report template carries **no** external firm, person or customer name.
+    - The ownership-verification method (DNS TXT or served file) and the proof's expiry.
+
+### For the coding session (Fable)
+
+Desktop, from `main`, after §101's recording work (the retest loop depends on it). Step 1 first, Step 2 behind the ownership gate. In this order:
+
+- [ ] **Step 1 scanners** behind the permission layer: OSV dependencies (reuse §66.5), Gitleaks secrets (reuse §35) with our own rules, `ast-grep` with our own rules. Tests: a known-vulnerable fixture is found; a planted secret is found; no finding leaves the laptop.
+- [ ] **Step 1 recon and config checks** on an owned target: `subfinder`/`httpx`/`tlsx` and `nuclei` with our own templates for exposed docs, CORS, headers, TLS, rate limiting, OIDC/scope, verbose errors. Tests: the probes run only through the network policy; a local test server's findings are reported.
+- [ ] **Triage, fixes and the report** by a model: the report's structure (item 6), both outputs, PoC commands, CWE/OWASP refs; fixes as diffs through the code builder's approval (§54). Tests: the template carries no external name; a fix is never pushed without approval.
+- [ ] **Step 2 ownership verification:** DNS TXT and served-file checks, the proof kept with the scan and expiring; localhost always allowed. Tests: an unverified host is refused with the reason; a bulk list is refused; a proof expires and re-verifies.
+- [ ] **Step 2 active checks** (IDOR/BOLA/BFLA, privilege escalation, business-logic) against a verified-owned local target, each through the permission layer with rate limits. Tests: no active request reaches an unverified host; rate limits hold; the model's Job-2 fallback triggers on a refusal.
+- [ ] **The retest loop** (§101): each finding's PoC becomes a recording that replays free on a deploy and regenerates the Remediation/Retest Summary. Tests: a reintroduced bug is caught on replay with no AI cost; a replay still obeys the ownership rule.
+- [ ] **A guardrails line** for Step 2 (ownership before any active scan, no bulk targets, rate limits) with the tests that enforce it, and a note in `security.md`.
+- [ ] **A real run in the built app:** scan a small sample repo and a local test site, get both reports, fix one finding, and re-run to see the retest verdict regenerate free.
 
 ## 11. Deleting data
 
