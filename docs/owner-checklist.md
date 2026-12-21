@@ -350,6 +350,46 @@ Decision §100. Built on Fable in two sessions; these are the readings to confir
 - [ ] **Read answers aloud (§100.8):** off by default, with Windows' own voices. Say if it should be on.
 - [ ] **The pointing model (§100.13):** a small local model (Dexter-1) only if it runs fast enough on a Windows laptop's processor; otherwise not built. Confirm.
 - [ ] **Best model by default from a benchmark:** not taken until the timing log has real numbers. Confirm.
+- [ ] **Try session A on your laptop (§100 items 1–8; desktop branch `claude/d100-learning-voice`):** press the **microphone at the bottom of the icon column**, say yes to the microphone, and ask for something in Romanian (e.g. "Deschide Notepad și scrie salut"). Watch the bar show your words as you speak and close before Titan acts. Then right-click the microphone, **Type instead**, type "I use Edge", and check "Remembered: I use Edge · Undo" under your message; press Undo. Open **Learning** (the brain) and add an app note for Outlook. In **Settings → Voice** turn **Read answers aloud** on and ask a short question. Claude couldn't speak into a microphone, so none of the spoken part has been seen with a real voice.
+- [ ] **Readings in session A to confirm:** a spoken request is sent without waiting the 4 seconds when you stop for 2 s after a finished sentence (Send now sends at once); Learning is the one screen pinned by default; "Learned N things this week" counts memories, app notes, learned tasks and skills, not past tasks; when a preference isn't clear ("I'd go with Edge"), one short model question decides, counted in the task's cost; Titan doesn't yet offer an app note after a task (only you write them, on the Learning screen).
+- [ ] **The pointing model (§100.13), checked 19 Dec 2026:** Dexter-1 is Apache 2.0 but runs on a GPU server; its card gives 700 ms or more a step on a Mac and nothing for a Windows processor, so it is **not built**. Confirm, or say if a GPU on the laptop should count.
+- [ ] **Try session B (§100.9–§100.14)** on the built app, desktop branch `claude/d100-computer-use-274ebd`: give a model key, run a computer-use task in Notepad, then press **Times** in the chat's computer-use panel and send the numbers (or run `pnpm bench:computer --real --data <your data folder>`); none of it ran on a real desktop with a real model yet.
+- [ ] **Instant phrases that press (§100.10):** "press enter", "click", "type \"…\"" now run with no model call, through the same checks (a pay, order or delete control still asks). Try one on a harmless app and confirm.
+- [ ] **Pointer tolerance (§100.12):** Settings → Computer use → Pointer tolerance → Assistive. If you can, try it with a head pointer, an eye tracker or a gamepad: drift shouldn't pause a task, a deliberate move should.
+
+## Every task is recorded and gets cheaper (19 Dec 2026)
+
+Decision §101. Nothing is built yet; these are the readings to confirm before the coding session starts.
+
+- [ ] **See a desktop recording replay in the built app first** (§89.9): record a few steps in Excel, then replay them with no AI. §101's converters depend on it.
+- [ ] **30 days, then you are told (§101.2):** every finished task keeps its steps on the laptop for 30 days. After that the Learning screen offers Keep, Learn or Delete, and nothing goes until you answer. Confirm 30 days.
+- [ ] **Learning on by default, every task (§101.3):** no switch. Every finished task is learned by itself as a draft when that is free, and you see one line under the task. A draft runs by itself only after you called one run right. Confirm.
+- [ ] **Learning that costs credits (§101.3):** when learning needs a model call (about $0.01 to $0.05 once), Titan asks first with the price. Say if it should instead always learn, within the task's cost limit.
+- [ ] **Connected services (§101.4):** only their reading tools can be learned steps; a tool that writes or sends never is. Confirm.
+- [ ] **A click at a bare point isn't learned (§101.4):** such a task is refused with the reason, and can be learned "with AI" at credit prices. Confirm.
+- [ ] **How the saving is counted (§101.8):** the first run's cost × the right runs, minus what those runs cost; failed and wrong runs count nothing. Confirm this is the number you want on the Learning screen and the website.
+- [ ] **Local repair (§101.7):** promised to users only after the trial shows it works. Confirm.
+- [ ] **No models with refusals removed (§101.9):** Heretic is not used. Confirm.
+- [ ] **The game coach (§101.11):** later, as its own decision; a review after a round by default, live only in single-player games. Say if you want it sooner.
+
+## We don't judge, scan or lock user content (21 Dec 2026)
+
+Decision §102. A policy decision; the draft acceptable-use wording is in the decision section.
+
+- [ ] **Legal review of the acceptable-use wording** (§102.4) for the legal pages: the Romanian lawyer reads the draft alongside the terms and privacy policy (added to the §41 legal review).
+- [ ] **Re-check OpenRouter's current terms** (§102.5) for exactly what they require us to pass to the end user, including each model provider's Model Terms, before the wording is finalized (external-services.md, to verify).
+- [ ] **Confirm the stance:** we add no content filter of our own and never scan or lock chats; the only account suspensions are for a provider or legal report, or for non-content abuse (reselling or sharing credits, attacking our service, breaking the law). Say if you want anything narrower or wider.
+
+## A security-testing agent (21 Dec 2026)
+
+Decision §103. Nothing built yet; both steps are specified (Step 1 first, Step 2 behind the ownership gate). Confirm these before the coding session.
+
+- [ ] **Both steps, in order (§103.1–2):** Step 1 (scan and fix the user's own repo plus black-box recon and config checks) ships first; Step 2 (active IDOR/BOLA/BFLA, privilege escalation, business-logic abuse) is gated behind ownership verification. Confirm both, or say Step 1 only for now.
+- [ ] **Ownership verification (§103.3):** localhost always; any domain proven by a DNS TXT record or a file served over HTTPS, the proof expiring (90 days recommended), no bulk target lists. Confirm the method and the expiry.
+- [ ] **Licence-clean tooling (§103.4):** ProjectDiscovery `subfinder`/`httpx`/`tlsx`, `nuclei`, Gitleaks and `ast-grep` (all MIT) with our own templates and rules; TruffleHog (AGPL) and Semgrep/Opengrep (LGPL engine, restricted rules) are avoided. Each licence is verified in open-source-references.md before it ships.
+- [ ] **Models (§103.5), verify on OpenRouter's live catalogue:** Job 1 (triage, report, fix) on the strongest reasoning model; Job 2 (active PoC) on security-tuned or permissive models with fallback (GLM-5.3 Flash Uncensored, DeepSeek V4.1 Flash Uncensored :thinking on zero-data-retention, DeepHat locally). Say if the recommended defaults are fine.
+- [ ] **Active testing through our credits (§103.10):** OpenRouter's terms (31 Aug 2026) forbid adversarial "red teaming" without written approval, and model and stealth terms forbid generating malicious code. The recommendation is to default Job 2 to the user's own key or a local model, and to ask OpenRouter in writing before routing active testing through our proxy. Decide whether to ask them.
+- [ ] **Positioning and framing:** public positioning is "you choose the model, including private and offline ones", never "uncensored AI"; the report is the customer's own self-assessment produced with Titan117, never styled as a named firm's signed attestation, and the generic template carries no external firm, person or customer name. Confirm, with the honest limit (§103.8): it does not replace a signed named-firm pen test; it lowers how often you need one and catches regressions between them.
 
 ## Phase 14 · Marketing and video (started 24 Nov 2026)
 
