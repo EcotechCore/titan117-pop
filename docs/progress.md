@@ -6,6 +6,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 ## Log
 
 
+### 22 Dec 2026 · Docs: decision 108 as built (copied from web)
+
+- Decision §108 as built in the desktop app (who wrote each reply, a reply's visuals, `show`, `ask_user`, thinking through OpenRouter), the design notes and the owner checklist. Nothing changes in the portal.
+
 ### 22 Dec 2026 · Docs: decisions 105 to 108 copied from web
 
 - Decisions §105 (computer use, faster and easier to follow), §106 (automations from the chat run free where they can), §107 (a busy provider is asked again, and a long chat is compacted) and §108 (a plan, to be confirmed, for who wrote each reply and for visuals in the chat), with the design notes and the owner checklist, copied from `titan117-web`. Docs only; nothing for the portal to build.
