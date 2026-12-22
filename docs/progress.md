@@ -6,6 +6,26 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 ## Log
 
 
+### 23 Dec 2026 · Docs: decision 109, batch 7 as built (copied from web)
+
+- Decision 109's "Batch 7 is built, and not run" part and two owner items, copied from titan117-web. Nothing changes in this repo's code.
+
+### 22 Dec 2026 · Docs: decision 109, batch 6 as built (copied from web)
+
+- Decision 109's "Batch 6 is built" part, design §5's "Split view" and two owner items, copied from titan117-web. Nothing changes in this repo's code.
+
+### 22 Dec 2026 · Docs: decision 109, batch 5 as built (copied from web)
+
+- Decision 109's "Batch 5 is built" part and three owner items, copied from titan117-web. Nothing changes in this repo's code.
+
+### 22 Dec 2026 · Docs: decision 109, batch 4 as built (copied from web)
+
+- Decision 109's "Batch 4 is built" part and two owner items, copied from titan117-web. Nothing changes in this repo's code.
+
+### 22 Dec 2026 · Docs: decision 109, batch 3 as built (copied from web)
+
+- Decision 109's "Batch 3 is built" part and two owner items, copied from titan117-web. Nothing changes in this repo's code.
+
 ### 22 Dec 2026 · Docs: decision 109, batch 2 as built (copied from web)
 
 - Decision 109's "Batch 2 is built" part and one owner item, copied from titan117-web. Nothing changes in this repo's code.
