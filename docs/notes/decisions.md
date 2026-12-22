@@ -105,6 +105,10 @@ Every decision taken so far, newest at the bottom of the table. Where this file 
 | 21 Dec 2026 | We don't judge, scan or lock user content; acceptable use through providers (**the owner's decision in chat**): the per-action permission layer stays (it governs what agents **do** — files, shell, network, browser — and never reads content); we add no content filter of our own and never scan or lock chats, which live on the laptop; with a local model or the user's own key nothing reaches our servers; the one exception is credits through our OpenRouter proxy, where our terms pass OpenRouter's and the chosen model provider's usage policies through to the end user, and we may suspend an account on a provider or legal report or for non-content abuse (reselling or sharing credits, attacking our service, breaking the law) — none of it needs reading chats; a short acceptable-use policy in our own name, its wording checked against OpenRouter's current terms before the legal pages (**to verify**, owner checklist) | [102](#102-we-dont-judge-scan-or-lock-user-content-acceptable-use-through-providers) |
 | 21 Dec 2026 | A security-testing agent, for daily value where paid tools (Aikido and the like) are yearly (**the owner's decision in chat**): an agent on the laptop that runs open-source scanners and uses a model for triage, fixes and a report, in two steps — **Step 1 (built first):** scan and fix the user's own repo and black-box recon and config checks (dependency vulnerabilities, leaked secrets, exposed API docs, CORS, security headers, TLS, missing rate limiting, OIDC or scope leaks, verbose errors), low refusal risk; **Step 2 (gated):** active credentialed testing (IDOR/BOLA/BFLA, privilege escalation, business-logic abuse) only against ownership-verified targets (localhost always, or a domain verified by a DNS record or a server file), each active scan through the permission layer with rate limits and no bulk target lists — the ownership check is a guardrail on **actions**, not content, keeping us consistent with §102. MIT/Apache tooling only (ProjectDiscovery `subfinder`/`httpx`/`tlsx`, `nuclei`, Gitleaks, `ast-grep`, plus our own templates and rules; **not** TruffleHog (AGPL) or Semgrep/Opengrep (LGPL engine, restricted rules)); recommended models noted with zero-data-retention or local routing a hard default (a report is the user's own weaknesses); the report is the customer's **own self-assessment**, never styled as a named firm's signed attestation; the retest loop ties to §101 (replay each finding's PoC free on every deploy) | [103](#103-a-security-testing-agent-step-1-scan-and-fix-step-2-gated-active-testing) |
 | 21 Dec 2026 | The security agent is **two agents, blue team and red team** (**the owner's decision in chat**), mapping §103's Job 1 / Job 2: **Security (blue team)** does the defensive work (scan, triage, fix, report) and may run on the best model **including our credits**, because it is not adversarial and writes no exploit code; **Red team** does active credentialed testing (IDOR/BOLA/BFLA, privilege escalation, business logic) and is **locked to a local model or the user's own key, never our credits**, until OpenRouter gives written red-teaming approval (§103.10) — the bright line is "generate exploits / drive a live attack" (red) vs "assess, explain, fix" (blue). All active work stays gated behind ownership verification (§103.3, built now: localhost always, else a DNS TXT record or a served file, 90-day expiry, no bulk). A direct **DeepSeek** key is noted as a future own-key provider (good for blue-team Job 1), not built. No new Convex table (proofs live on the laptop, §103.9) | [104](#104-the-security-agent-is-two-agents-blue-team-and-red-team) |
+| 22 Dec 2026 | Computer use, faster and easier to follow, from our own benchmark with a real model (**the owner's go-ahead in chat**, built in stages): fewer model requests (the open apps listed before the first step, the screen shown with the plan's answer, `done` in the same reply), shorter waits in the helper, **a task goes on 1.5 s after the user lets go** (was 3 s, §99.3), choosing an item in a list or drop-down as one step, live steps in plain words, and a typed message that steers a running task; every rule of §89–§101 stays | [105](#105-computer-use-faster-and-easier-to-follow) |
+| 22 Dec 2026 | Automations from the chat run free where they can (**the owner's go-ahead in chat**; details to be confirmed): Titan can put a learned task on a schedule (`schedule_create` with `learned`), "automate" and "automation" bring the schedule tools without an extra step, and every new schedule says what a run costs (a prompt uses AI on every run; a recording, a learned task and a notification are free); Titan says when a learned task already does what a scheduled prompt asks, and never swaps one for the other by itself | [106](#106-automations-from-the-chat-run-free-where-they-can) |
+| 22 Dec 2026 | A busy provider is asked again, and a long chat is compacted, both paid like any step (**the owner's go-ahead in chat**, after a look over the agent before release): a rate limit or a short server problem is asked again after 1, 2 and 4 seconds, and **no credits never is**; a chat that fills 80% of its model's context is summarised by the chat's own model before the next step, and **Compact** on the context meter does it at any time; the messages are never changed (a compaction is a row beside them), the user's own earlier messages go back to the model word for word, and the model's notes go back as data, not instructions; **without credits the summary is refused and the task stops** with the top-up message; a real-model test dated 22 Dec 2026 follows the fixes | [107](#107-a-busy-provider-is-asked-again-and-a-long-chat-is-compacted) |
+| 22 Dec 2026 | The chat shows who wrote each reply, and what agents make gets its own visual (**a plan the owner asked for in chat; to be confirmed, nothing built**): every message keeps the agent that wrote it, so each reply has its own agent's name and face and a chat can show several; a reply is made of typed parts (text, code, table, chart, diagram, image, file, artifact card, sources, to-do list, question, tool output, thinking, a handed-out part), each drawn by our own component from checked data, with plain text when a part isn't known; a new free `ask_user` question card (feature 1.19); no agent HTML in the chat and no picture fetched from the internet; showing costs no model call; built in three stages; **a channel where several agents answer in one thread is not part of this** and needs its own decision | [108](#108-the-chat-shows-who-wrote-each-reply-and-what-agents-make-gets-its-own-visual) |
 | 2 Dec 2026 | Remote page (asked for by the owner; **details to be confirmed**): linked from the account and team pages; replies in an existing task, which ask again whatever was always allowed in it on the laptop; the agent and model chosen from what the laptop offers | [70](#70-remote-replies-and-the-agent-and-model) |
 | 29 Nov 2026 | The website takes the desktop's **Azure** accent (owner's request): the Azure gradient and blues replace tomato on the site, shared pages and the signed-in pages; the tomato palette stays in the CSS, commented, to switch back; Titan's eyes and the logo's hover stay tomato. Replaces §67's "the website keeps tomato" | [69](#69-the-website-takes-the-azure-accent) |
 | 27 Nov 2026 | The desktop's layout v2 (**to be confirmed**): our own version of the Antigravity app's layout and palette (no logo, icons or exact details of theirs): a grey window with the chat and the right panel as white rounded sheets, the right one a drawer; a short sidebar with folders and their tasks nested (the engine keeps a task's folder) and Customize for the settings-like screens; steps folded into one line; a floating message box. The **Azure** gradient with white text replaces tomato for actions in the app (Send included); no black buttons still; Titan stays tomato; the website and logo keep tomato. Faint grey `#6c7277` for 4.5:1; white on the gradient is below 4.5:1 on the owner's choice | [67](#67-the-desktops-layout-v2-and-the-azure-accent) |
@@ -2744,3 +2748,188 @@ The full list, each with the phase that needs it and a leaning, is in the [featu
 3. **Trademark check** on "Titan117", and our own restyle of the eyes logo before beta (§9).
 4. **Legal basics:** privacy policy and terms online with the web app basics (phase 2); GDPR deletion plan (§11); licence audit before launch.
 5. ~~OpenRouter's OK~~ Confirmed 8 Nov (§12). Still open: one resale rule for every other paid service (§26, external-services.md), before phase 2.
+
+## 105. Computer use, faster and easier to follow
+
+The owner's request in chat on 22 Dec 2026: "how can we make it faster and more UX friendly, look over Skydive and freefall and come up with a plan", then "make some tests to benchmark it", then "build stage 1" and "proceed with building the rest of the stages". Planned and built on Fable 5.2. Where an item says **(recommended)**, it is our reading, which the owner confirms in the owner checklist.
+
+Every rule of §89–§101 stays. In particular: every action is a call through the permission layer; paying, ordering and deleting ask (§93); Never apps; password fields; Esc twice and Stop; what the screen shows is data and never adds a step or an app.
+
+**What was read** (22 Dec 2026; ideas only, no code taken):
+- freefall again, for what §90 and §100 had not taken: it sends one picture a turn and no old replies, runs its "is it done?" check beside the next turn, and reads a window's controls in one cached request.
+- Skydive's coverage: it streams live video to a realtime model, which we can't use (§90.11); reviewers asked for clearer step-by-step progress. Coverage now says it is on Windows too (§89.1 said "coming soon").
+
+### The benchmark
+
+1. **`pnpm bench:computer:live`** (desktop, `test/live/computer-bench.live.ts`): five fixed tasks in a small test app built on the laptop, each run three times with a real model, the real helper and the app's default protections, and checked by what the app wrote. It reports the whole time, the time to the first action, the model requests and the time inside them, tokens, cost, actions against the fewest needed, refusals, pauses and the timing log's clocks (§100.9). It stops at a spend limit. A change to computer use's speed is judged by it, and its reports are kept in the repo.
+2. **The first numbers** (Claude Sonnet 5.5 through OpenRouter, 22 Dec 2026): all 15 runs right. Reading a line took 5.6 s and 4 model requests; filling two fields and saving 10.2 s and 5; a form with a drop-down 23.7 s and 11; a second window 15.5 s and 9; an item far down a list 49.4 s, 17 requests and $0.35, with 8 actions where 2 are enough. 73% of the time was inside model requests, of about 1–1.5 s each; the first action came after 6–8 s.
+
+### Fewer model requests
+
+3. **The open apps are listed before a desktop task's first step.** For a task started as a desktop task (the talk key or the computer-use start, §99.2), the engine makes the `computer_apps` call itself, through the permission layer, and its answer is in the first request, marked as data. A task that only names an app in its words is not listed for: its window titles go to a model only when the model asks.
+4. **The screen comes with the plan's answer, and after every reply that acted.** After `computer_plan` is approved, and after a reply whose steps did something (tool calls as well as lines), the engine looks once (`computer_look`: the picture and the numbered controls) so the next reply can act. Not after a step that was refused, not when the reply ended by looking itself, and not while "Show me first" is previewing. (The benchmark's model answers with tool calls, not lines: before this, every acting reply cost one more request only to look.)
+5. **A reply of lines may end with `done`.** A line that is refused or fails already stops the reply (§90.6), so `done` is reached only when every line before it worked. The model is told to leave it out when it needs to see the result.
+6. **Only the latest two lists of controls are sent again**, as only the latest pictures are (§89.7). An older list becomes one line saying its numbers no longer work. What is stored is not changed.
+
+### Shorter waits
+
+7. **In the helper** (as built):
+   - an action's effect counts from when the action began, so the next picture doesn't wait a second time for a change that was already seen; a field filled, a box ticked or an item chosen, read back from the control itself, takes its picture once the screen stood still;
+   - a control from the last list is kept and asked again (its kind, id, name and program) instead of searched for in the window. One that changed or went away, or two alike in a list, still go to the search and its refusals (§90.4);
+   - a press that opens a dialog is done once the window behind it is switched off (it waited 3 s);
+   - the wait for an effect is 400 ms by the clock, and a few places that clearly changed count as a change;
+   - a window's controls are read with each control's facts in the request that fetches it; a list is not walked past its rows on the screen; a reading stops after 4 s with what it has. A field's value is read separately and never from a password field;
+   - a helper command that doesn't answer in 30 s fails its step instead of hanging the task. The helper is not killed for it: that could leave the user's windows hidden.
+8. **A task goes on 1.5 s after the user lets go of the mouse and keyboard** (was 3 s, §99.3), and a single-window app is taken after 1.5 s unused (recommended; freefall's value). The user's input still pauses at once; Esc twice and Stop are unchanged.
+
+### Choosing an item
+
+9. **`computer_select`, and the line `select #N "item"`** (also `choose`): chooses an item by its name in a numbered list, tree, table or drop-down, in one step, through UI Automation: found by name (also far down, or with the drop-down closed), scrolled into view, selected, and read back as selected. A name that only begins the item is taken when exactly one item begins with it. The same checks as a click on that item: through the permission layer; the control found again in a window of the task's apps; never a password field; never in a view-only app; the item's name judged before acting, so one that pays, orders or deletes asks, and the helper refuses it by its own word list when the user wasn't asked. "Show me first" draws it and does nothing. When the list has no such item the model is told its first items; when the control has no items to choose, it is told to click instead. Not yet: menus and tab strips (clicked as before), and a learned task that used it is not saved as a recording (§101).
+
+### Easier to follow
+
+10. **Live steps in plain words.** The panel in the chat (§92.4) lists what Titan did in the apps this turn, in the activity log's words ("Typed “Ana Pop” in “Name”"): the latest three, with "All N steps" for the rest, and a step that was refused marked "Not done". Beside the state: the step's number, the time since the request and the cost so far ("Step 6 · 14 s · $0.03"). Looking and planning are not steps. It reads only what the window already has.
+11. **An error in two sizes:** the panel shows the error's first sentence (90 characters at most) and "Details" opens the whole reason; the companion and the bar keep their few words (§92.4).
+12. **A typed message steers a running task.** While a computer-use task works after its plan, a message typed in the laptop's window that isn't an instant phrase (§90.8) is taken instead of refused, written to the activity log, and told to the model before its next request, also when the model was about to end the task. Words only, 2,000 characters and three waiting at most. Not before the plan card, not in Titan chat, not from a paired device. **It counts as any message of the user's (recommended):** an app it names is used without a card and a send, post, publish or submit it names is covered (§91.3, §91.4), exactly as if it had been in the first message; paying, ordering and deleting still ask, and Never apps stay never.
+
+### Several steps in one reply
+
+13. **The model is told to do every step it can already see.** The plan's answer says: in one reply, do every step whose control is in the list you were shown, in order, and stop after a step that opens another window or changes the list. A step that is refused or fails already stops the ones after it (§89.7), and the screen is shown after the reply (item 4).
+
+### The numbers after
+
+14. **The same benchmark after all of the above** (Claude Sonnet 5.5 through OpenRouter, 22 Dec 2026, `computer-bench-final-2026-12-22.md`): all 15 runs right, $0.72 for the 15 (the first numbers cost $2.65). Middle values, before → after:
+
+| Task | Whole task | Model requests | Cost |
+|---|---|---|---|
+| Reading a line | 5.6 s → 2.8 s | 4 → 2 | $0.022 → $0.014 |
+| Two fields and Save | 10.2 s → 6.0 s | 5 → 3 | $0.048 → $0.038 |
+| A form with a drop-down | 23.7 s → 7.6 s | 11 → 4 | $0.189 → $0.060 |
+| A second window | 15.5 s → 8.7 s | 9 → 5 | $0.112 → $0.081 |
+| An item far down a list | 49.4 s → 7.0 s | 17 → 4 | $0.350 → $0.049 |
+
+   The first action comes after 3–5 s (was 6–8 s). An action runs in 241 ms in the middle (was 482 ms), 715 ms at the longest (was 3,388 ms). About 80% of the time is now inside model requests of 1–2 s each: what is left to win is in the number of requests and the model's speed, not in the helper.
+
+### Not built now
+
+- **Another default model.** Sonnet 5.5 stays (§89.7) until the benchmark has run on the cheaper models with every run right.
+- **Lines for Claude on the user's own key** (§90.13): still looked at once it is timed.
+- **Planning while the talk key is still held**, and connecting to the model early: after the above is measured.
+- Live video (§90.11).
+
+## 106. Automations from the chat run free where they can
+
+The owner's question in chat on 22 Dec 2026 ("allow users from inside the chat to create automations and schedule automations… then we can make it cheaper, right?") and go-ahead to close the gaps. To be confirmed: items 3 to 5.
+
+**What was already there:** a sentence to Titan becomes a schedule (§61.4), with time, folder and event triggers (§76), and every new schedule asks on the laptop. The scheduler could run a learned task (§74.5), but only the Automations screen could ask for it.
+
+**What a run costs** decides whether an automation is cheap, not where it was made. Making one in chat costs one or two model steps, once.
+
+| What the schedule runs | A run |
+|---|---|
+| A prompt for an agent | AI on every run ($0.04 to $0.07 in §74.9's trial) |
+| A recording | Free |
+| A learned task | Free, or cheaper when its last step uses AI (§101.1) |
+| A web watch | The check is free; AI only sums up a change (§61.21) |
+| Only a notification | Free |
+
+1. **Titan can schedule a learned task.** `schedule_create` takes `learned` (the learned task's name) next to `prompt`, `recording`, `watch` and `notify`. The rules of §74.5 are unchanged and are the scheduler's, not the tool's: only one the user called right, and it stops when paused or removed. A schedule gives a learned task no values.
+2. **"Automate" brings the tools.** "Automate", "automation", "recurring", "whenever" and "when a new…" (and "automatizează", "automatizare" in Romanian) show Titan the schedule tools from the first step, as "every Monday" already did (§72.1). "Automatically" alone does not. It changes only what is shown, never what may run.
+3. **Every new schedule says what a run costs.** The approval card ends with "It uses AI, and credits, on every run" for a prompt, "Free, no AI" for a recording and "without AI" for a notification; a learned task is named, with no claim (it may have one AI step). `schedule_list` says the same for each schedule and names the learned tasks a schedule can run.
+4. **Titan prefers the free kind, and says so.** It is told that a scheduled prompt costs on every run, and to schedule a recording or a learned task when one already does what the user asks. When a new or an existing scheduled prompt is the sentence of a learned task, the tool's answer names that learned task, so Titan can offer the free one.
+5. **Never swapped by itself (recommended).** A schedule runs what the user approved. Changing a paid prompt to a learned task is a new schedule, with its own approval, and the old one removed. So a saving never comes from something the user didn't see.
+
+**Not built:** a button on the Automations screen that offers the switch once a scheduled run was learned and called right; counting what a schedule saved (§101.8 counts by learned task); a learned task with values on a schedule; making a learned task from the chat by asking (it is learned when a task finishes, §101.3).
+
+**No new right, table or service:** the tools, the permission layer and the laptop's database are the same.
+
+## 107. A busy provider is asked again, and a long chat is compacted
+
+Found on 22 Dec 2026 in a look over the agent before release, and built on the owner's go-ahead in chat the same day ("we need to allow users to compact anytime they want and we should do it just like other apps are doing it too automatically"; "no credits no nothing… we need to protect ourselves"). To be confirmed: the numbers in items 1 and 4, which are recommendations.
+
+**What was wrong.** One rate limit or short server problem from the provider ended a whole task with "Try again shortly", on the path our credits use; only the user's own Anthropic key was asked again (twice, by Anthropic's SDK). And nothing shortened a long chat: the context meter (§98) only measured, and its "Compact now" opened a new chat without asking a model, so a long chat would in the end fail at the model's limit.
+
+**The rule for both (the owner's):** nothing that costs us money runs without the user's credits. A retry and a summary are model calls like any other, through the same provider, the same day's limit (§72) and the same credits check (§71). No path is free or unmetered. The user's own key and a local model are not our spend, so they keep working.
+
+1. **A busy provider is asked again.** On OpenRouter, our credits proxy, and the user's own OpenAI or Google key: an answer of 408, 429, 500, 502, 503, 504 or 529 that refuses the whole request is asked again after **1, 2 and 4 seconds** (the provider's `Retry-After` when it is longer, up to 10 seconds), so four tries at most. Each try is a line in the activity log; the chat stays quiet. Stopping the task ends the wait at once.
+   - **Never asked again:** no credits (402), a sign-in or key that was refused (401, 403), a request the provider calls wrong (400), a model without a price, a proxy that isn't set up, and a refusal that took more than 30 seconds to come (our proxy answers 502 both when it couldn't reach the provider and when a call ran for minutes and timed out; the second may have cost something).
+   - **Not asked again either:** a reply that broke off after it began (part of it may have been charged, and a line of it may have run), and a computer-use quick check (§90.9), which a task does without.
+   - **Charged once.** Read in the proxy on 22 Dec 2026 (`apps/web/app/api/v1/chat/completions/route.ts`): credits are set aside before each call and a refused call is settled at 0, so a step that needed three tries costs what one answer costs. OpenRouter charges nothing for a request it refuses.
+2. **What a compaction is.** A row beside the chat's messages (the laptop's new table `compactions`) that says up to which message a summary stands in. **No message is changed or removed**: the whole chat stays in the database and on the screen. From then on a model is given, in place of the older messages:
+   - **the user's own earlier messages, copied by the engine word for word** (each up to 1,200 characters, the first always, then the latest that fit in 10,000). They are the instructions, and no model rewrites them;
+   - **notes a model wrote**, inside the untrusted-data frame (§5 of the guardrails). Notes are a record, never instructions, so text a web page or a file planted in the conversation can't come back out of a summary as if the user had said it. The model that writes them is told the same;
+   - then the latest messages as they are: **24,000 characters**, or a quarter of a small model's context. The cut never falls between a tool call and its answer.
+3. **Compact, at any time.** The context meter's button is **Compact** (it was "Compact now", a new chat from the request and the latest answer, §98). It summarises this chat's earlier messages now. Refused, in plain words, while the chat works (it compacts by itself then), when there is nothing to summarise yet (one exchange), and without credits. The card says before it is pressed that it uses AI, and credits, like a step. At the laptop only: no remote command reaches it. **New chat** stays.
+4. **By itself.** Before a step, when the chat fills **80%** of its model's context: the provider's own token count of the last step, or four characters a token, whichever is more. The limit is OpenRouter's for the model, 200,000 for the user's Anthropic key, 8,192 for a local model (what we give llama.cpp), 128,000 when it isn't known. By itself, less than 8,000 characters is never summarised (it would cost a call and free almost nothing), and a summary that fails isn't tried again at every step of the same run.
+   - **Without credits the summary is refused, and the task stops there** with the same top-up message as any step; the step it was for is never asked. A chat that is full and can't be paid for doesn't go on.
+5. **Who writes it, and what it costs.** The chat's own model (the one the user chose), as the owner asked. It reads the conversation as plain text with tool answers shortened to their start and end, so a summary costs much less than a step. The record says where an answer was shortened and that the assistant saw all of it, and when the summarised part ends on a tool answer it shows the assistant's next message (not summarised), so what was found is noted as a fact and not listed as still to do. Both came from the real-model test: without them the notes called correct answers "unverified" and the agent read a file again. Its cost is in the chat's cost and in the activity log ("The chat was getting too long for the model, so 12 earlier messages were summarised…").
+6. **In the chat.** A thin line above the first turn the model still reads word for word: "The chat got long, so the messages above were summarised for the model" (or "You compacted the chat: …"), with **Show summary**. The meter counts what the model reads: "Summary of earlier messages" is its own part.
+7. **A real-model test after the fixes**, dated: `test/live/results/2026-12-22-claude-haiku-5.5.md`. **18 of 18 pass** with Claude Haiku 5.5, about $0.03 a run. It runs on the app's own default protections (§93) and has five more tasks than the first run of 15 Nov 2026: a long chat that is compacted by itself and still knows its beginning, then compacted when asked; a busy provider; a chat handed to another agent (§102.5); a schedule made by asking (§106); and what a new install asks before writing a file.
+
+**Not built:** compacting from a paired phone or a chat channel; a summary carried by sync between two laptops (the other laptop has the whole chat and compacts for itself); asking again after a reply that broke off; a backup model when a provider stays busy; a cheaper model for summaries (the owner chose the chat's own).
+
+**One new table, on the laptop only:** `compactions` in the local SQLite database (task, up to which message, the notes, the model, by itself or asked, cost, time). Nothing new in Convex, no new right, no new service.
+
+## 108. The chat shows who wrote each reply, and what agents make gets its own visual
+
+**A plan, not built.** Asked for by the owner in chat on 22 Dec 2026, after a look at another product's team chat, where several agents post in one thread, each with its own face ("in some chats they display multiple avatars from different agents, which I think we should do too"; "we should be able to display everything that agents tell us to and in different visuals"). To be confirmed: all of it, and the four choices at the end.
+
+**What is wrong today** (read in the code on 22 Dec 2026, `src/renderer/src/TaskView.tsx` and `src/shared/protocol.ts` in titan117-desktop; the app wasn't run for this):
+
+- **A message doesn't say who wrote it.** A chat can already change agent (hand-over, or the agent menu), but every reply takes its name and face from the chat's current agent, so after a switch the earlier replies change face.
+- **A reply is text plus tool calls.** Each visual is written by hand for one tool's name. An agent has no way to say "show this as a chart" or "ask this with three options".
+- **Much of what agents make isn't shown:** a tool's output (only a step line), terminal output, a to-do list, thinking, web sources (host names in the right panel only), a handed-out part (a step line), video and audio. Charts, diagrams and pages exist only as artifacts beside the chat, with no card in the chat. Code blocks have no colours and no copy button. A question with options doesn't exist.
+
+**The rules**
+
+1. **Every message keeps its agent.** The engine writes the chat's agent on each message when it is saved (a new column on the laptop's `messages` table). A reply's name and face come from its own message. A message from before this has no agent and shows the chat's current one, as today.
+2. **Several faces in one chat.** In the thread each reply shows its own agent's face. Only the reply that is working moves; the others are still pictures, so many faces cost nothing (avatars stay light 2D). The Chats list shows up to three faces for a chat, in place of "Titan +2".
+3. **A hand-over is a line in the thread**, where it happened: "Titan gave the chat to Researcher". The bar above the message box with "Switch back to Titan" stays.
+4. **A reply is made of parts.** An assistant message gets a list of typed parts beside its text. The text always stays, as what a model reads back and as the fallback. One table in the window maps a part's kind to its component, in place of checks on tool names. The first kinds:
+
+   | Part | What is shown | Where it comes from |
+   |---|---|---|
+   | Text | Markdown, as today | the model |
+   | Code | Colours by language, the language's name, Copy | a code fence |
+   | Table | As today, plus Copy | Markdown, or `show` |
+   | Chart | Bar, line, area, pie (the artifact's own SVG chart, reused) | `show` |
+   | Diagram | Mermaid, loaded only when one is on screen | a `mermaid` fence, or `show` |
+   | Image | A picture from the laptop | a tool's picture, a file the agent made |
+   | File | Name, size, Open; every file, not only the first | `write_file`, `artifact_save` |
+   | Artifact | A card with title, kind and Open (it opens beside the chat, as today) | `artifact_create`, `artifact_update` |
+   | Sources | Site, title and link for each page a search read | web search |
+   | To-do list | A live checklist while the agent works | the coding engines' to-do tools |
+   | Question | Options to choose from (item 6) | `ask_user` |
+   | Tool output | The step line opens to the output, start and end, cut at 4,000 characters; a terminal look for commands | the tool's stored answer |
+   | Thinking | Folded: "Thought for 8 s" | the provider, where it gives readable text |
+   | A handed-out part | The agent's face, its state and its last line; Open shows that part's chat | `agent_delegate` |
+   | Video, audio | A player | a file the agent made |
+
+5. **How an agent asks for a visual.** Two ways, and no third:
+   - **The engine does it** from a tool's answer (files, artifacts, sources, to-do lists, output, parts handed out). The agent does nothing, and no words are added to the prompt.
+   - **One new tool, `show`**, for a table, a chart or a diagram from data the agent has: a kind and its data. The engine checks the data against that kind's shape. Data that doesn't fit is refused with a plain reason, and the agent says it in words.
+6. **Agents can ask a question** (feature 1.19, "Agents ask too"). A new tool `ask_user`: one question, two to four options, one or several answers, and always a line to write something else. The chat waits as "Needs you". Waiting costs nothing: no model call until the answer comes, and the answer goes back as the tool's result. It reaches the web app and the chat channels like an approval does. **A question is never an approval:** choosing an option allows nothing, and an action that needs asking still shows its own card.
+7. **What an agent can never do in the chat.**
+   - **No HTML or script from an agent.** Every part is our own component, filled with data. Free HTML stays in the artifact's closed frame beside the chat, with no network.
+   - **No picture or media fetched from the internet.** Only files on the laptop and pictures a tool returned. A picture address in an answer is shown as a link. Why: a fetched picture tells a stranger's server that the chat was opened, and its address can carry the user's data out.
+   - **Links** are https only and open in the browser, as today.
+   - **A part's data is data.** What a web page or a file put into a tool's answer is drawn as text and never read as instructions (guardrails §5).
+8. **Showing costs nothing.** No part makes a model call. `show` and `ask_user` come with the tools an agent already fetches when it needs them (§72), so the prompt of a chat that never uses them doesn't grow.
+9. **Phone, web and chat channels.** The web app and the phone draw the same parts, or the text where they can't. A chat channel gets the text; a question is sent as options where the platform has buttons. Sent sealed like any message (§64). How the web app draws a chat today wasn't read for this plan.
+10. **Built in three stages**, each one usable by itself:
+    - **A. Who wrote it.** Items 1–3; a step line that opens to its output; code blocks with colours and Copy; every file made gets Open.
+    - **B. Parts.** The parts list and the table of components; `show`; table, chart, diagram, image, artifact card, sources.
+    - **C. Working together.** `ask_user`, the to-do list, thinking, a card for each handed-out part, video and audio.
+
+**Not part of this:** a **channel** where several agents answer in one thread by themselves, as in the product the owner looked at. It changes who is asked, who pays for each answer and how agents take turns, so it needs its own decision. Also not here: forms with several fields; a page in an artifact sending the user's input back to the agent; a part that stays live after the reply ends (feature 17.15).
+
+**To choose (the owner):**
+
+- **A chat's own avatar.** Today a chat's own avatar wins inside that chat. With several agents, recommended: the chat's avatar is its face in the Chats list, and in the thread each reply shows its agent's face.
+- **Thinking:** shown folded (recommended) or not at all.
+- **Code colours** need a library. Recommended: Shiki (MIT), loaded only when a code block is on screen; it goes on the sources list when built.
+- **Which stage first.** Recommended: A, then C's `ask_user`, then B.
+
+**Also open:** the chat decisions of 19 Dec 2026 (model and effort in the chat, hand-over, agent faces, usage) still aren't in this file; the code calls them "§102", which is now another decision. They need their own row and number.
+
+**Data:** one new column, `agent`, on the laptop's `messages` table, and the parts kept with the message. Nothing new in Convex, no new right, no new service. The looks of each part go into `docs/notes/design.md` when built.

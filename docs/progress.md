@@ -6,6 +6,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 ## Log
 
 
+### 22 Dec 2026 · Docs: decisions 105 to 108 copied from web
+
+- Decisions §105 (computer use, faster and easier to follow), §106 (automations from the chat run free where they can), §107 (a busy provider is asked again, and a long chat is compacted) and §108 (a plan, to be confirmed, for who wrote each reply and for visuals in the chat), with the design notes and the owner checklist, copied from `titan117-web`. Docs only; nothing for the portal to build.
+
 ### 21 Dec 2026 · Docs: decisions 102 and 103 copied from web
 
 - Decision §102 (we don't judge, scan or lock user content; acceptable use through providers) and §103 (a security-testing agent, both steps), with the owner checklist, external-services register and open-source references, copied from `titan117-web`. Docs only; nothing for the portal to build.

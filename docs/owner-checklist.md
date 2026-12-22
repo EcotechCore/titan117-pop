@@ -372,6 +372,49 @@ Decision §101. Nothing is built yet; these are the readings to confirm before t
 - [ ] **No models with refusals removed (§101.9):** Heretic is not used. Confirm.
 - [ ] **The game coach (§101.11):** later, as its own decision; a review after a round by default, live only in single-player games. Say if you want it sooner.
 
+## A busy provider and long chats (22 Dec 2026)
+
+- [ ] **Decisions §107** (your go-ahead in chat, 22 Dec 2026). Confirm the numbers, which are recommendations:
+  - a busy provider is asked again after **1, 2 and 4 seconds** (four tries at most), and never when there are no credits;
+  - a chat is compacted by itself at **80%** of its model's context, and the latest **24,000 characters** stay word for word;
+  - the summary is written by **the chat's own model** (your choice) and paid like a step; **without credits it is refused and the task stops** with the top-up message;
+  - a user on their **own key or a local model** is not stopped when they have no credits, since that costs us nothing. Say if you want that blocked too.
+- [ ] **Try it** on the built app: in a chat with a few messages, open the ring beside Send and press **Compact**; read the line it leaves in the chat and **Show summary**; then ask about something from the start of the chat.
+- [ ] **Try it without credits** (a test account at 0): Compact must refuse with the top-up message, and a long chat must stop, not go on.
+- [ ] **Say if you want the real-model test on GPT 6 Luna too** (about $0.05; the run of 15 Nov 2026 had it). Today's is Claude Haiku 5.5 only: `test/live/results/2026-12-22-claude-haiku-5.5.md`, 18 of 18.
+- [ ] **Before release, still open from the look over the agent:** signing the installer, and the production API and update addresses (both empty in `src/main/index.ts`).
+
+## The chat: who wrote each reply, and visuals (22 Dec 2026)
+
+- [ ] **Decisions §108** (a plan you asked for; nothing built). Read it and say go, or what to change.
+- [ ] **Choose:**
+  - a chat's own avatar: its face in the Chats list only, with each reply showing its agent's face (recommended), or it keeps winning inside the chat;
+  - thinking: shown folded (recommended) or not at all;
+  - code colours with Shiki (MIT), loaded only when needed (recommended), or none;
+  - which stage first: A (who wrote it), then `ask_user`, then the parts (recommended).
+- [ ] **Say if you want channels** (several agents answering in one thread by themselves). It isn't in §108 and needs its own decision: who is asked, who pays for each answer, how agents take turns.
+- [ ] **Send the second example again**, as a screenshot: what arrived was the same page twice, then an empty loading box.
+- [ ] **The chat decisions of 19 Dec 2026** (model and effort in the chat, hand-over, agent faces, usage) still have no row in the decisions file; the code calls them "§102", which is now another decision. Say if they should be written as they were built.
+
+## Automations from the chat (22 Dec 2026)
+
+- [ ] **Decisions §106** (your go-ahead in chat, 22 Dec 2026). Confirm:
+  - every new schedule's card says what a run costs ("It uses AI, and credits, on every run", or "Free, no AI");
+  - Titan offers a learned task or a recording instead of a paid prompt when one already does it, and **never swaps a schedule by itself**: the free one is a new schedule you approve.
+- [ ] **Try it** on the built app: write "automate …" to Titan and read the card; then schedule a learned task you called right ("run … every Monday at 9") and check its run uses no credits.
+- [ ] **Say if you want the button** on the Automations screen that offers the switch to the learned task once a scheduled run was learned and called right (not built).
+
+## Computer use, faster and easier to follow (22 Dec 2026)
+
+- [ ] **Decisions §105** (your go-ahead in chat, 22 Dec 2026). Confirm the recommended readings:
+  - a task goes on **1.5 s** after you let go of the mouse and keyboard (was 3 s);
+  - a reply may end the task with `done` without looking at the screen once more, when every step before it worked;
+  - the open apps' names and window titles go to the model at the start of a desktop task (talk key or the computer-use start), before it asks.
+  - a message you type while a computer-use task works **counts as any message of yours**: an app it names is used without a card, and a send, post, publish or submit it names is covered by your plan's yes (paying, ordering and deleting still ask);
+  - the model is told to do every step it can already see in one reply (fewer requests; a step that fails still stops the rest).
+- [ ] **Try it** on the built app: a desktop task in an app you use, watch the live steps, type a message while it runs, and choose something from a drop-down.
+- [ ] **The benchmark on cheaper models** (`pnpm bench:computer:live` with `TITAN_BENCH_MODELS`): say whether to spend a few dollars on Haiku 5.5 and GPT 6 Luna, to decide the default model.
+
 ## We don't judge, scan or lock user content (21 Dec 2026)
 
 Decision §102. A policy decision; the draft acceptable-use wording is in the decision section.
