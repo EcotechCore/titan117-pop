@@ -6,6 +6,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 ## Log
 
 
+### 22 Dec 2026 · Docs: decision 109 copied from web
+
+- Decision 109 (the coding agent catches up, and agents work together) and its owner items, copied from titan117-web. Nothing changes in this repo's code.
+
 ### 22 Dec 2026 · Docs: decision 108 as built (copied from web)
 
 - Decision §108 as built in the desktop app (who wrote each reply, a reply's visuals, `show`, `ask_user`, thinking through OpenRouter), the design notes and the owner checklist. Nothing changes in the portal.
