@@ -6,6 +6,10 @@ The product owner portal's own log (the shared docs are copied from `titan117-we
 ## Log
 
 
+### 26 Dec 2026 · Docs: decision 111, the video studio's designed videos (copied from web)
+
+- Decision 111 and its row (designed scenes, fixing one scene, the five steps, word-timed captions, page parts and transitions, the benchmark's harness), four rows in the open-source references and the owner's items, copied from titan117-web. Nothing changes in this repo's code.
+
 ### 23 Dec 2026 · Docs: decision 109, batch 7 as built (copied from web)
 
 - Decision 109's "Batch 7 is built, and not run" part and two owner items, copied from titan117-web. Nothing changes in this repo's code.
